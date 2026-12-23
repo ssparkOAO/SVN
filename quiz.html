@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>Quiz · SystemVerilog</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a aria-current="page" href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">SystemVerilog</p>
+<h1>Quiz</h1>
+</header>
+<section aria-labelledby="quiz" class="assistant quiz-section">
+<h2 class="quiz-heading" id="quiz">P26 · Enhanced Port Declarations</h2>
+<p class="quiz-reference"><a href="p26.html">P26 · Enhanced Port Declarations</a></p>
+<h3><strong>4. 小測驗</strong></h3>
+<p>確認一下你是否真的理解第二頁。</p>
+<section aria-labelledby="quiz-question" class="quiz-card" data-answer="A">
+<div class="quiz-question" id="quiz-question"><p><span><strong>請問 b、c、e 分別是多少 bit，以及什麼方向？</strong></span></p></div>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">test</span>(</span>
+<span>    <span class="hljs-keyword">input </span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>,</span>
+<span>    <span class="hljs-variable">b</span>,</span>
+<span>    <span class="hljs-type">logic </span><span class="hljs-variable">c</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">d</span>,</span>
+<span>    <span class="hljs-variable">e</span></span>
+<span>);</span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<fieldset aria-labelledby="quiz-question" disabled="" id="quiz-options">
+<label class="option"><input name="port-answer" type="radio" value="A"/><span>A. b：input 8-bit，c：input 1-bit，e：output 4-bit</span></label><label class="option"><input name="port-answer" type="radio" value="B"/><span>B. b：input 8-bit，c：input 8-bit，e：output 4-bit</span></label><label class="option"><input name="port-answer" type="radio" value="C"/><span>C. b：input 1-bit，c：input 1-bit，e：output 1-bit</span></label><label class="option"><input name="port-answer" type="radio" value="D"/><span>D. b、c、e 都是 inout</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" id="quiz-status" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" id="quiz-reset" type="button">Try again</button>
+<button aria-controls="quiz-explanation" aria-expanded="false" hidden="" id="quiz-explain" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="quiz-explanation"><p>b 繼承 a 的方向與型態；c 重新宣告 logic，因此是 1 bit；e 繼承 d 的方向與型態。正確答案為 A。</p></div>
+<noscript><p>b 繼承 a 的方向與型態；c 重新宣告 logic，因此是 1 bit；e 繼承 d 的方向與型態。正確答案為 A。</p></noscript>
+</section>
+</section>
+<section aria-labelledby="quiz-29" class="assistant quiz-section">
+<h2 class="quiz-heading" id="quiz-29">P28–29 · Port Connections</h2>
+<p class="quiz-reference"><a href="p28.html">P28 · Simplified Netlists of Module Instances</a> · <a href="p29.html">P29 · ALU Example</a></p>
+<h3><strong>5. 觀念小測驗</strong></h3>
+<section aria-labelledby="quiz-question-29" class="quiz-card" data-answer="C">
+<div class="quiz-question"><p>假設目前模組有以下訊號：</p></div>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span><span class="hljs-variable">clk</span>;</span>
+<span><span class="hljs-type">logic </span><span class="hljs-variable">rst_n</span>;</span>
+<span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data_in</span>;</span>
+<span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data_out</span>;</span></span></code></pre>
+</div>
+<p>子模組的 Port 為 <code>clk</code>、<code>rst_n</code>、<code>din</code>、<code>dout</code>。</p>
+<div id="quiz-question-29"><p><span><strong>哪一種簡化例化方式是正確的？</strong></span></p></div>
+<fieldset aria-labelledby="quiz-question-29" disabled="">
+<label class="option"><input name="connection-answer" type="radio" value="A"/><span>A. <code>fifo u_fifo(.*);</code></span></label><label class="option"><input name="connection-answer" type="radio" value="B"/><span>B. <code>fifo u_fifo(.clk, .rst_n, .din, .dout);</code></span></label><label class="option"><input name="connection-answer" type="radio" value="C"/><span>C. <code>fifo u_fifo(.din(data_in), .dout(data_out), .*);</code></span></label><label class="option"><input name="connection-answer" type="radio" value="D"/><span>D. <code>fifo u_fifo(.data_in, .data_out, .*);</code></span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" id="quiz-status-29" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" id="quiz-reset-29" type="button">Try again</button>
+<button aria-controls="quiz-explanation-29" aria-expanded="false" hidden="" id="quiz-explain-29" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="quiz-explanation-29"><p>正確答案為 C。clk、rst_n 可以自動連接，但 din 和 dout 的名稱與外部訊號不同，必須明確指定。</p></div>
+<noscript><p>正確答案為 C。clk、rst_n 可以自動連接，但 din 和 dout 的名稱與外部訊號不同，必須明確指定。</p></noscript>
+</section>
+</section>
+<section aria-labelledby="quiz-31" class="assistant quiz-section">
+<h2 class="quiz-heading" id="quiz-31">P30–31 · Packages</h2>
+<p class="quiz-reference"><a href="p30.html">P30 · What is Package?</a> · <a href="p31.html">P31 · Using a Package</a></p>
+<h3><strong>7. 觀念小測驗</strong></h3>
+<section aria-labelledby="quiz-question-31" class="quiz-card" data-answer="C">
+<div class="quiz-question"><p>假設有以下 Package：</p></div>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">package </span><span class="hljs-type">my_pkg</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">parameter </span><span class="hljs-literal">WIDTH </span><span class="hljs-operator">= </span><span class="hljs-number">8</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">typedef </span><span class="hljs-type">logic </span>[<span class="hljs-literal">WIDTH</span><span class="hljs-operator">-</span><span class="hljs-number">1</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data_t</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">endpackage</span></span></span></code></pre>
+</div>
+<p>另一個 Module 沒有使用 <code>import</code>，想要利用 Package 中的 <code>data_t</code> 宣告一個變數 <code>data</code>。</p>
+<div id="quiz-question-31"><p><span><strong>哪一種寫法正確？</strong></span></p></div>
+<fieldset aria-labelledby="quiz-question-31" disabled="">
+<label class="option"><input name="package-answer" type="radio" value="A"/><span><code>data_t data;</code></span></label>
+<label class="option"><input name="package-answer" type="radio" value="B"/><span><code>my_pkg.data_t data;</code></span></label>
+<label class="option"><input name="package-answer" type="radio" value="C"/><span><code>my_pkg::data_t data;</code></span></label>
+<label class="option"><input name="package-answer" type="radio" value="D"/><span><code>my_pkg::data data_t;</code></span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="quiz-explanation-31" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="quiz-explanation-31"><p>正確答案為 C，宣告出來的 data 是一個 8-bit 的 logic 向量。</p></div>
+<noscript><p>正確答案為 C，宣告出來的 data 是一個 8-bit 的 logic 向量。</p></noscript>
+</section>
+</section>
+<section aria-labelledby="quiz-34" class="assistant quiz-section" data-quiz-group="">
+<h2 class="quiz-heading" id="quiz-34">P33–34 · Enhanced Literals</h2>
+<p class="quiz-reference"><a href="p33.html">P33 · Vector Fill and Unsized Literals</a> · <a href="p34.html">P34 · Time and Array Literals</a></p>
+<h3><strong>5. P33、P34 觀念小測驗</strong></h3>
+<div class="quiz-group-header"><p><span><strong>基礎觀念測驗</strong></span></p><output aria-live="polite" data-quiz-score="">0/4 答對</output></div>
+<section aria-labelledby="literal-question-1" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="literal-question-1"><p><span><strong>1</strong><strong>. </strong><strong>logic [7:0] data = '1; 結果為何？</strong></span></p></div>
+<fieldset aria-labelledby="literal-question-1" disabled="">
+<label class="option"><input name="literal-answer-1" type="radio" value="0"/><span>00000001</span></label><label class="option"><input name="literal-answer-1" type="radio" value="1"/><span>11111111</span></label><label class="option"><input name="literal-answer-1" type="radio" value="2"/><span>10000000</span></label><label class="option"><input name="literal-answer-1" type="radio" value="3"/><span>xxxxxxxx</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="literal-answer-1" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="literal-answer-1"><p><span>'1 會將目標向量的所有 bit 填入 1。</span></p></div>
+<noscript><p><span>'1 會將目標向量的所有 bit 填入 1。</span></p></noscript>
+</section>
+<section aria-labelledby="literal-question-2" class="quiz-card" data-answer="2">
+<div class="quiz-question" id="literal-question-2"><p><span><strong>2</strong><strong>. </strong><strong>logic [15:0] data = signed'(8'h80); 結果為何？</strong></span></p></div>
+<fieldset aria-labelledby="literal-question-2" disabled="">
+<label class="option"><input name="literal-answer-2" type="radio" value="0"/><span>16'h0080</span></label><label class="option"><input name="literal-answer-2" type="radio" value="1"/><span>16'hFFFF</span></label><label class="option"><input name="literal-answer-2" type="radio" value="2"/><span>16'hFF80</span></label><label class="option"><input name="literal-answer-2" type="radio" value="3"/><span>16'h8000</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="literal-answer-2" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="literal-answer-2"><p><span>8'h80 的 MSB 為 1，Signed Extension 會將高位填入 1。</span></p></div>
+<noscript><p><span>8'h80 的 MSB 為 1，Signed Extension 會將高位填入 1。</span></p></noscript>
+</section>
+<section aria-labelledby="literal-question-3" class="quiz-card" data-answer="3">
+<div class="quiz-question" id="literal-question-3"><p><span><strong>3</strong><strong>. </strong><strong>timeunit 為 1ns、timeprecision 為 10ps 時，#20 代表多久？</strong></span></p></div>
+<fieldset aria-labelledby="literal-question-3" disabled="">
+<label class="option"><input name="literal-answer-3" type="radio" value="0"/><span>20ps</span></label><label class="option"><input name="literal-answer-3" type="radio" value="1"/><span>200ps</span></label><label class="option"><input name="literal-answer-3" type="radio" value="2"/><span>2ns</span></label><label class="option"><input name="literal-answer-3" type="radio" value="3"/><span>20ns</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="literal-answer-3" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="literal-answer-3"><p><span>沒有指定單位的 Delay 使用 Time Unit，而不是 Time Precision。</span></p></div>
+<noscript><p><span>沒有指定單位的 Delay 使用 Time Unit，而不是 Time Precision。</span></p></noscript>
+</section>
+<section aria-labelledby="literal-question-4" class="quiz-card" data-answer="0">
+<div class="quiz-question" id="literal-question-4"><p><span><strong>4</strong><strong>. </strong><strong>int mem[4] = '{4{3}}; 的陣列內容為何？</strong></span></p></div>
+<fieldset aria-labelledby="literal-question-4" disabled="">
+<label class="option"><input name="literal-answer-4" type="radio" value="0"/><span>3, 3, 3, 3</span></label><label class="option"><input name="literal-answer-4" type="radio" value="1"/><span>4, 4, 4</span></label><label class="option"><input name="literal-answer-4" type="radio" value="2"/><span>0, 1, 2, 3</span></label><label class="option"><input name="literal-answer-4" type="radio" value="3"/><span>12, 12, 12, 12</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="literal-answer-4" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="literal-answer-4"><p><span>將數值 3 重複四次。</span></p></div>
+<noscript><p><span>將數值 3 重複四次。</span></p></noscript>
+</section>
+<button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新作答</button>
+</section>
+<section aria-labelledby="quiz-38" class="assistant quiz-section" data-quiz-group="" data-score-format="ratio">
+<h2 class="quiz-heading" id="quiz-38">P35–38 · Data Types</h2>
+<p class="quiz-reference"><a href="p35.html">P35</a> · <a href="p36.html">P36</a> · <a href="p37.html">P37</a> · <a href="p38.html">P38</a></p>
+<h3><strong>6. 觀念小測驗</strong></h3>
+<div class="quiz-group-header"><p><span><strong>Data Types 基礎測驗</strong></span></p><output aria-live="polite" data-quiz-score="">0/5</output></div>
+<section aria-labelledby="types-question-1" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="types-question-1"><p><span><strong>1</strong><strong>. </strong><strong>logic 和 bit 都沒有初始化時，預設值分別為何？</strong></span></p></div>
+<fieldset aria-labelledby="types-question-1" disabled="">
+<label class="option"><input name="types-answer-1" type="radio" value="0"/><span>0、0</span></label><label class="option"><input name="types-answer-1" type="radio" value="1"/><span>X、0</span></label><label class="option"><input name="types-answer-1" type="radio" value="2"/><span>X、X</span></label><label class="option"><input name="types-answer-1" type="radio" value="3"/><span>0、X</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="types-answer-1" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="types-answer-1"><p><span>logic 為 4-State，bit 為 2-State。</span></p></div>
+<noscript><p><span>logic 為 4-State，bit 為 2-State。</span></p></noscript>
+</section>
+<section aria-labelledby="types-question-2" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="types-question-2"><p><span><strong>2</strong><strong>. </strong><strong>byte 預設的數值範圍是多少？</strong></span></p></div>
+<fieldset aria-labelledby="types-question-2" disabled="">
+<label class="option"><input name="types-answer-2" type="radio" value="0"/><span>0～255</span></label><label class="option"><input name="types-answer-2" type="radio" value="1"/><span>-128～127</span></label><label class="option"><input name="types-answer-2" type="radio" value="2"/><span>-256～255</span></label><label class="option"><input name="types-answer-2" type="radio" value="3"/><span>0～127</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="types-answer-2" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="types-answer-2"><p><span>byte 是 8-bit Signed 型態。</span></p></div>
+<noscript><p><span>byte 是 8-bit Signed 型態。</span></p></noscript>
+</section>
+<section aria-labelledby="types-question-3" class="quiz-card" data-answer="2">
+<div class="quiz-question" id="types-question-3"><p><span><strong>3</strong><strong>. </strong><strong>將 4'b1xz1 指定給 bit [3:0]，結果為何？</strong></span></p></div>
+<fieldset aria-labelledby="types-question-3" disabled="">
+<label class="option"><input name="types-answer-3" type="radio" value="0"/><span>1xz1</span></label><label class="option"><input name="types-answer-3" type="radio" value="1"/><span>1111</span></label><label class="option"><input name="types-answer-3" type="radio" value="2"/><span>1001</span></label><label class="option"><input name="types-answer-3" type="radio" value="3"/><span>0000</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="types-answer-3" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="types-answer-3"><p><span>X、Z 轉換到 2-State 型態時會變成 0。</span></p></div>
+<noscript><p><span>X、Z 轉換到 2-State 型態時會變成 0。</span></p></noscript>
+</section>
+<section aria-labelledby="types-question-4" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="types-question-4"><p><span><strong>4</strong><strong>. </strong><strong>logic 是否可以使用 assign 驅動？</strong></span></p></div>
+<fieldset aria-labelledby="types-question-4" disabled="">
+<label class="option"><input name="types-answer-4" type="radio" value="0"/><span>不可以，只能使用 always</span></label><label class="option"><input name="types-answer-4" type="radio" value="1"/><span>可以，但必須符合驅動規則</span></label><label class="option"><input name="types-answer-4" type="radio" value="2"/><span>可以，且允許任意多個 assign 驅動</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="types-answer-4" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="types-answer-4"><p><span>logic variable 可以由單一 continuous assignment 驅動。</span></p></div>
+<noscript><p><span>logic variable 可以由單一 continuous assignment 驅動。</span></p></noscript>
+</section>
+<section aria-labelledby="types-question-5" class="quiz-card" data-answer="2">
+<div class="quiz-question" id="types-question-5"><p><span><strong>5</strong><strong>. </strong><strong>logic [7:0] 和 byte 的預設符號有何差異？</strong></span></p></div>
+<fieldset aria-labelledby="types-question-5" disabled="">
+<label class="option"><input name="types-answer-5" type="radio" value="0"/><span>兩者都是 Signed</span></label><label class="option"><input name="types-answer-5" type="radio" value="1"/><span>兩者都是 Unsigned</span></label><label class="option"><input name="types-answer-5" type="radio" value="2"/><span>前者 Unsigned，後者 Signed</span></label><label class="option"><input name="types-answer-5" type="radio" value="3"/><span>前者 Signed，後者 Unsigned</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="types-answer-5" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="types-answer-5"><p><span>兩者都是 8-bit，但預設 signedness 不同。</span></p></div>
+<noscript><p><span>兩者都是 8-bit，但預設 signedness 不同。</span></p></noscript>
+</section>
+<button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新測驗</button>
+</section>
+<section aria-labelledby="quiz-42" class="assistant quiz-section" data-quiz-group="">
+<h2 class="quiz-heading" id="quiz-42">P39–42 · Casting and Arrays</h2>
+<p class="quiz-reference"><a href="p39.html">P39</a> · <a href="p40.html">P40</a> · <a href="p41.html">P41</a> · <a href="p42.html">P42</a></p>
+<h3><strong>7. 觀念小測驗</strong></h3>
+<div class="quiz-group-header"><p><span><strong>P39～P42 隨堂測驗</strong></span></p><output aria-live="polite" data-quiz-score="">0/5 答對</output></div>
+<section aria-labelledby="casting-question-1" class="quiz-card" data-answer="0">
+<div class="quiz-question" id="casting-question-1"><p><span><strong>1</strong><strong>. </strong><strong>signed'(8'hFF) 的位元寬度是多少？</strong></span></p></div>
+<fieldset aria-labelledby="casting-question-1" disabled="">
+<label class="option"><input name="casting-answer-1" type="radio" value="0"/><span>8 bits</span></label><label class="option"><input name="casting-answer-1" type="radio" value="1"/><span>16 bits</span></label><label class="option"><input name="casting-answer-1" type="radio" value="2"/><span>32 bits</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="casting-answer-1" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="casting-answer-1"><p><span>Sign Casting 不改變位元寬度，只改變 Signedness。</span></p></div>
+<noscript><p><span>Sign Casting 不改變位元寬度，只改變 Signedness。</span></p></noscript>
+</section>
+<section aria-labelledby="casting-question-2" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="casting-question-2"><p><span><strong>2</strong><strong>. </strong><strong>當 $cast 以 Function 方式呼叫且轉換失敗時，回傳什麼？</strong></span></p></div>
+<fieldset aria-labelledby="casting-question-2" disabled="">
+<label class="option"><input name="casting-answer-2" type="radio" value="0"/><span>1</span></label><label class="option"><input name="casting-answer-2" type="radio" value="1"/><span>0</span></label><label class="option"><input name="casting-answer-2" type="radio" value="2"/><span>X</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="casting-answer-2" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="casting-answer-2"><p><span>回傳 0，目的變數維持原值。</span></p></div>
+<noscript><p><span>回傳 0，目的變數維持原值。</span></p></noscript>
+</section>
+<section aria-labelledby="casting-question-3" class="quiz-card" data-answer="2">
+<div class="quiz-question" id="casting-question-3"><p><span><strong>3</strong><strong>. </strong><strong>logic [7:0] data [0:15]; 總共有多少資料位元？</strong></span></p></div>
+<fieldset aria-labelledby="casting-question-3" disabled="">
+<label class="option"><input name="casting-answer-3" type="radio" value="0"/><span>8 bits</span></label><label class="option"><input name="casting-answer-3" type="radio" value="1"/><span>16 bits</span></label><label class="option"><input name="casting-answer-3" type="radio" value="2"/><span>128 bits</span></label><label class="option"><input name="casting-answer-3" type="radio" value="3"/><span>256 bits</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="casting-answer-3" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="casting-answer-3"><p><span>16 個元素，每個元素 8 bits。</span></p></div>
+<noscript><p><span>16 個元素，每個元素 8 bits。</span></p></noscript>
+</section>
+<section aria-labelledby="casting-question-4" class="quiz-card" data-answer="2">
+<div class="quiz-question" id="casting-question-4"><p><span><strong>4</strong><strong>. </strong><strong>bit [3:0][7:0] data; 有幾個 Packed Dimension？</strong></span></p></div>
+<fieldset aria-labelledby="casting-question-4" disabled="">
+<label class="option"><input name="casting-answer-4" type="radio" value="0"/><span>0 個</span></label><label class="option"><input name="casting-answer-4" type="radio" value="1"/><span>1 個</span></label><label class="option"><input name="casting-answer-4" type="radio" value="2"/><span>2 個</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="casting-answer-4" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="casting-answer-4"><p><span>兩個維度都位於變數名稱左邊。</span></p></div>
+<noscript><p><span>兩個維度都位於變數名稱左邊。</span></p></noscript>
+</section>
+<section aria-labelledby="casting-question-5" class="quiz-card" data-answer="1">
+<div class="quiz-question" id="casting-question-5"><p><span><strong>5</strong><strong>. </strong><strong>bit [15:0] mem [0:255]; 執行 mem[5][15:8] = 0; 會清除多少 bits？</strong></span></p></div>
+<fieldset aria-labelledby="casting-question-5" disabled="">
+<label class="option"><input name="casting-answer-5" type="radio" value="0"/><span>4 bits</span></label><label class="option"><input name="casting-answer-5" type="radio" value="1"/><span>8 bits</span></label><label class="option"><input name="casting-answer-5" type="radio" value="2"/><span>16 bits</span></label><label class="option"><input name="casting-answer-5" type="radio" value="3"/><span>整個 Memory</span></label>
+</fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions">
+<button hidden="" type="button">Try again</button>
+<button aria-controls="casting-answer-5" aria-expanded="false" hidden="" type="button">Show explanation</button>
+</div>
+<div class="quiz-explanation" hidden="" id="casting-answer-5"><p><span>只清除第 5 個元素的高 8 bits。</span></p></div>
+<noscript><p><span>只清除第 5 個元素的高 8 bits。</span></p></noscript>
+</section>
+<button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新測驗</button>
+</section>
+<section aria-labelledby="quiz-44-title" id="quiz-44"><h2 class="section-heading" id="quiz-44-title">P44 · User-Defined Types</h2><p><a href="p44.html">Back to P44</a></p><section aria-labelledby="typedef-44-question" class="quiz-card source-lesson" data-answer="C"><div class="quiz-question" id="typedef-44-question"><p>假設有以下程式碼：</p>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">typedef </span><span class="hljs-type">logic </span>[<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">word_t</span>;</span>
+<span></span>
+<span><span class="hljs-type">word_t </span><span class="hljs-variable">mem </span>[<span class="hljs-number">0</span>:<span class="hljs-number">31</span>];</span></span></code></pre></div>
+<p><span><strong>請問 mem 的資料結構為何？</strong></span></p></div><fieldset aria-labelledby="typedef-44-question" disabled=""><label class="option"><input name="typedef-44" type="radio" value="A"/><span>一個 16-bit 向量</span></label><label class="option"><input name="typedef-44" type="radio" value="B"/><span>16 個 32-bit 元素</span></label><label class="option"><input name="typedef-44" type="radio" value="C"/><span>32 個 16-bit 元素</span></label><label class="option"><input name="typedef-44" type="radio" value="D"/><span>一個 512-bit Packed Vector</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="typedef-44-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="typedef-44-explanation"><p style="color: var(--color-text-success);;font-weight:600">答對了！</p>
+<p><code>word_t</code> 代表 16-bit Packed Vector，而 <code>[0:31]</code> 代表 32 個 Unpacked Array 元素，總共 512 個資料位元。</p></div><noscript><p style="color: var(--color-text-success);;font-weight:600">答對了！</p>
+<p><code>word_t</code> 代表 16-bit Packed Vector，而 <code>[0:31]</code> 代表 32 個 Unpacked Array 元素，總共 512 個資料位元。</p></noscript></section></section><section aria-labelledby="quiz-50-title" data-quiz-group="" id="quiz-50">
+<span id="quiz-46"></span>
+<div class="quiz-group-header"><h2 class="section-heading" id="quiz-50-title">P45–P50 · Enumerated Data Types</h2><output aria-live="polite" data-quiz-score=""></output></div>
+<p>Enum 隨堂測驗</p>
+<h3 class="section-heading">P46 · Enum Value Assignment</h3>
+<section aria-labelledby="enum-46-question" class="quiz-card source-lesson" data-answer="3">
+<div class="quiz-question" id="enum-46-question"><p><span><strong>1</strong><strong>. </strong><strong>enum {A=3, B, C} state; 請問 C 等於多少？</strong></span></p></div>
+<fieldset aria-labelledby="enum-46-question" disabled=""><label class="option"><input name="enum-46" type="radio" value="0"/><span>2</span></label><label class="option"><input name="enum-46" type="radio" value="1"/><span>3</span></label><label class="option"><input name="enum-46" type="radio" value="2"/><span>4</span></label><label class="option"><input name="enum-46" type="radio" value="3"/><span>5</span></label></fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="enum-46-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div>
+<div class="quiz-explanation" hidden="" id="enum-46-explanation"><p><span style="color: var(--color-text-success);">答對了！未指定的列舉值以前一個數值加 1。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！未指定的列舉值以前一個數值加 1。</span></p></noscript>
+</section>
+<h3 class="section-heading">P49 · Initialization, Built-in Methods and Casting</h3>
+<section aria-labelledby="enum-49-2-question" class="quiz-card source-lesson" data-answer="3">
+<div class="quiz-question" id="enum-49-2-question"><p><span><strong>2</strong><strong>. </strong><strong>enum logic [2:0] {A=3'b001, B=3'b010} state; 若沒有初始化，state 為何？</strong></span></p></div>
+<fieldset aria-labelledby="enum-49-2-question" disabled=""><label class="option"><input name="enum-49-2" type="radio" value="0"/><span>001</span></label><label class="option"><input name="enum-49-2" type="radio" value="1"/><span>010</span></label><label class="option"><input name="enum-49-2" type="radio" value="2"/><span>000</span></label><label class="option"><input name="enum-49-2" type="radio" value="3"/><span>xxx</span></label></fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="enum-49-2-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div>
+<div class="quiz-explanation" hidden="" id="enum-49-2-explanation"><p><span style="color: var(--color-text-success);">答對了！logic 是 4-State，預設初始值為 X。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！logic 是 4-State，預設初始值為 X。</span></p></noscript>
+</section>
+<section aria-labelledby="enum-49-3-question" class="quiz-card source-lesson" data-answer="0">
+<div class="quiz-question" id="enum-49-3-question"><p><span><strong>3</strong><strong>. </strong><strong>enum bit [1:0] {A=2'b01, B=2'b10} state; 若沒有初始化，state 為何？</strong></span></p></div>
+<fieldset aria-labelledby="enum-49-3-question" disabled=""><label class="option"><input name="enum-49-3" type="radio" value="0"/><span>00</span></label><label class="option"><input name="enum-49-3" type="radio" value="1"/><span>01</span></label><label class="option"><input name="enum-49-3" type="radio" value="2"/><span>10</span></label><label class="option"><input name="enum-49-3" type="radio" value="3"/><span>xx</span></label></fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="enum-49-3-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div>
+<div class="quiz-explanation" hidden="" id="enum-49-3-explanation"><p><span style="color: var(--color-text-success);">答對了！bit 的預設初始值為 0，而不是第一個列舉值。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！bit 的預設初始值為 0，而不是第一個列舉值。</span></p></noscript>
+</section>
+<section aria-labelledby="enum-49-4-question" class="quiz-card source-lesson" data-answer="1">
+<div class="quiz-question" id="enum-49-4-question"><p><span><strong>4</strong><strong>. </strong><strong>enum {A=0, B=5, C=9} state; 若 state=B，state.next() 的數值為何？</strong></span></p></div>
+<fieldset aria-labelledby="enum-49-4-question" disabled=""><label class="option"><input name="enum-49-4" type="radio" value="0"/><span>6</span></label><label class="option"><input name="enum-49-4" type="radio" value="1"/><span>9</span></label><label class="option"><input name="enum-49-4" type="radio" value="2"/><span>0</span></label><label class="option"><input name="enum-49-4" type="radio" value="3"/><span>5</span></label></fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="enum-49-4-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div>
+<div class="quiz-explanation" hidden="" id="enum-49-4-explanation"><p><span style="color: var(--color-text-success);">答對了！.next() 根據宣告順序，不是數值加一。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！.next() 根據宣告順序，不是數值加一。</span></p></noscript>
+</section>
+<section aria-labelledby="enum-49-5-question" class="quiz-card source-lesson" data-answer="2">
+<div class="quiz-question" id="enum-49-5-question"><p><span><strong>5</strong><strong>. </strong><strong>typedef enum logic [1:0] {A,B,C} state_t; 哪個寫法可以檢查數值 3 是否為合法列舉值？</strong></span></p></div>
+<fieldset aria-labelledby="enum-49-5-question" disabled=""><label class="option"><input name="enum-49-5" type="radio" value="0"/><span>state = 3;</span></label><label class="option"><input name="enum-49-5" type="radio" value="1"/><span>state = state_t'(3);</span></label><label class="option"><input name="enum-49-5" type="radio" value="2"/><span>$cast(state, 3);</span></label></fieldset>
+<p class="quiz-status" data-correct="答對了！" role="status"></p>
+<div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="enum-49-5-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div>
+<div class="quiz-explanation" hidden="" id="enum-49-5-explanation"><p><span style="color: var(--color-text-success);">答對了！Dynamic Casting 可以檢查轉換結果是否合法。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！Dynamic Casting 可以檢查轉換結果是否合法。</span></p></noscript>
+</section>
+<button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新測驗</button>
+<p><a href="p45.html">P45 · Enumerated Data Types</a> · <a href="p50.html">Back to P50</a></p>
+</section>
+<section aria-labelledby="quiz-56-title" data-quiz-group="" id="quiz-56"><div class="quiz-group-header"><h2 class="section-heading" id="quiz-56-title">P51–P56 · Structures and Unions</h2><output aria-live="polite" data-quiz-score=""></output></div><p>Structures and Unions 測驗</p><h3 class="section-heading">P51 · Structures</h3><section aria-labelledby="structure-1-question" class="quiz-card source-lesson" data-answer="1"><div class="quiz-question" id="structure-1-question"><p><span><strong>1</strong><strong>. </strong><strong>struct 沒有指定 packed 時，預設是哪一種？</strong></span></p></div><fieldset aria-labelledby="structure-1-question" disabled=""><label class="option"><input name="structure-1" type="radio" value="0"/><span>Packed</span></label><label class="option"><input name="structure-1" type="radio" value="1"/><span>Unpacked</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-1-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-1-explanation"><p><span style="color: var(--color-text-success);">答對了！Structure 預設為 Unpacked。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！Structure 預設為 Unpacked。</span></p></noscript></section><h3 class="section-heading">P53 · Packed Structures</h3><section aria-labelledby="structure-2-question" class="quiz-card source-lesson" data-answer="2"><div class="quiz-question" id="structure-2-question"><p><span><strong>2</strong><strong>. </strong><strong>Packed Struct 內有 1-bit valid、8-bit tag、32-bit data，總寬度是多少？</strong></span></p></div><fieldset aria-labelledby="structure-2-question" disabled=""><label class="option"><input name="structure-2" type="radio" value="0"/><span>32 bits</span></label><label class="option"><input name="structure-2" type="radio" value="1"/><span>40 bits</span></label><label class="option"><input name="structure-2" type="radio" value="2"/><span>41 bits</span></label><label class="option"><input name="structure-2" type="radio" value="3"/><span>96 bits</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-2-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-2-explanation"><p><span style="color: var(--color-text-success);">答對了！Packed Struct 的成員連續排列，1+8+32=41。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！Packed Struct 的成員連續排列，1+8+32=41。</span></p></noscript></section><section aria-labelledby="structure-3-question" class="quiz-card source-lesson" data-answer="2"><div class="quiz-question" id="structure-3-question"><p><span><strong>3</strong><strong>. </strong><strong>前一題的 Packed Struct，tag 位於哪個範圍？</strong></span></p></div><fieldset aria-labelledby="structure-3-question" disabled=""><label class="option"><input name="structure-3" type="radio" value="0"/><span>[7:0]</span></label><label class="option"><input name="structure-3" type="radio" value="1"/><span>[31:24]</span></label><label class="option"><input name="structure-3" type="radio" value="2"/><span>[39:32]</span></label><label class="option"><input name="structure-3" type="radio" value="3"/><span>[40:33]</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-3-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-3-explanation"><p><span style="color: var(--color-text-success);">答對了！data 位於低 32 bits，tag 接在上方。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！data 位於低 32 bits，tag 接在上方。</span></p></noscript></section><h3 class="section-heading">P55 · Packed Unions</h3><section aria-labelledby="structure-4-question" class="quiz-card source-lesson" data-answer="0"><div class="quiz-question" id="structure-4-question"><p><span><strong>4</strong><strong>. </strong><strong>Packed Union 內有三個 32-bit 成員，共用的資料寬度是多少？</strong></span></p></div><fieldset aria-labelledby="structure-4-question" disabled=""><label class="option"><input name="structure-4" type="radio" value="0"/><span>32 bits</span></label><label class="option"><input name="structure-4" type="radio" value="1"/><span>64 bits</span></label><label class="option"><input name="structure-4" type="radio" value="2"/><span>96 bits</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-4-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-4-explanation"><p><span style="color: var(--color-text-success);">答對了！Union 共用同一份儲存空間，不是將成員串接。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！Union 共用同一份儲存空間，不是將成員串接。</span></p></noscript></section><section aria-labelledby="structure-5-question" class="quiz-card source-lesson" data-answer="1"><div class="quiz-question" id="structure-5-question"><p><span><strong>5</strong><strong>. </strong><strong>若 u.bit_slice = 32'hAABBCCDD，請問 u.byte_slice[2] 為何？</strong></span></p></div><fieldset aria-labelledby="structure-5-question" disabled=""><label class="option"><input name="structure-5" type="radio" value="0"/><span>AA</span></label><label class="option"><input name="structure-5" type="radio" value="1"/><span>BB</span></label><label class="option"><input name="structure-5" type="radio" value="2"/><span>CC</span></label><label class="option"><input name="structure-5" type="radio" value="3"/><span>DD</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-5-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-5-explanation"><p><span style="color: var(--color-text-success);">答對了！byte_slice[2] 對應 [23:16]，所以是 BB。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！byte_slice[2] 對應 [23:16]，所以是 BB。</span></p></noscript></section><h3 class="section-heading">P51–P55 · Array, Struct and Union</h3><section aria-labelledby="structure-6-question" class="quiz-card source-lesson" data-answer="1"><div class="quiz-question" id="structure-6-question"><p><span><strong>6</strong><strong>. </strong><strong>若要將 valid、address、data 組合成一個封包，而且每個成員要有獨立資料，應使用？</strong></span></p></div><fieldset aria-labelledby="structure-6-question" disabled=""><label class="option"><input name="structure-6" type="radio" value="0"/><span>Union</span></label><label class="option"><input name="structure-6" type="radio" value="1"/><span>Structure</span></label><label class="option"><input name="structure-6" type="radio" value="2"/><span>Enum</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="structure-6-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="structure-6-explanation"><p><span style="color: var(--color-text-success);">答對了！Structure 的各成員具有獨立資料，適合表示封包。</span></p></div><noscript><p><span style="color: var(--color-text-success);">答對了！Structure 的各成員具有獨立資料，適合表示封包。</span></p></noscript></section><button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新測驗</button><p><a href="p51.html">P51 · Structures (1/2)</a> · <a href="p56.html">Back to P56</a></p></section><section aria-labelledby="quiz-81-title" data-quiz-group="" id="quiz-81"><div class="quiz-group-header"><h2 class="section-heading" id="quiz-81-title">P79–P81 · Task and Function</h2><output aria-live="polite" data-quiz-score=""></output></div><p>Task 與 Function 隨堂抽考</p><p>目標：至少答對 4/5 題。</p><h3 class="section-heading">P79 · Question 1</h3><section aria-labelledby="task-1-question" class="quiz-card source-lesson" data-answer="3"><div class="quiz-question" id="task-1-question"><p>執行以下程式後，外部變數 <code class="c9Bh_taU" dir="ltr">a</code> 的值是多少？</p>
+<div class="cYM44ETV"><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre class="prismjs MPoBFjUb" dir="ltr"><code><span></span><span class="hljs-keyword">task</span><span> </span><span class="hljs-keyword">automatic</span><span> modify(</span><span class="hljs-keyword">input</span><span> </span><span class="hljs-keyword">int</span><span> x);
+    x = x + </span><span class="hljs-number">5</span><span>;
+</span><span class="hljs-keyword">endtask</span><span>
+
+</span><span class="hljs-keyword">int</span><span> a = </span><span class="hljs-number">10</span><span>;
+</span><span class="hljs-keyword">initial</span><span> modify(a);</span></code></pre></div></div></div><fieldset aria-labelledby="task-1-question" disabled=""><label class="option"><input name="task-1" type="radio" value="0"/><span>0</span></label><label class="option"><input name="task-1" type="radio" value="1"/><span>15</span></label><label class="option"><input name="task-1" type="radio" value="2"/><span>5</span></label><label class="option"><input name="task-1" type="radio" value="3"/><span>10</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="task-1-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="task-1-explanation"><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">input 採用傳值方式，修改內部的 x 不會改變外部的 a。</p></div></div></div><noscript><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">input 採用傳值方式，修改內部的 x 不會改變外部的 a。</p></div></div></noscript></section><h3 class="section-heading">P79 · Question 2</h3><section aria-labelledby="task-2-question" class="quiz-card source-lesson" data-answer="1"><div class="quiz-question" id="task-2-question"><p>只要將 Function 宣告為 <code class="c9Bh_taU" dir="ltr">function void</code>，就可以在其中使用 <code class="c9Bh_taU" dir="ltr">@(posedge clk)</code> 等待下一個 Clock。</p></div><fieldset aria-labelledby="task-2-question" disabled=""><label class="option"><input name="task-2" type="radio" value="0"/><span>正確</span></label><label class="option"><input name="task-2" type="radio" value="1"/><span>錯誤</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="task-2-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="task-2-explanation"><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">即使是 void Function，也不能直接使用事件控制來等待 Clock。</p></div></div></div><noscript><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">即使是 void Function，也不能直接使用事件控制來等待 Clock。</p></div></div></noscript></section><h3 class="section-heading">P80 · Question 3</h3><section aria-labelledby="task-3-question" class="quiz-card source-lesson" data-answer="1"><div class="quiz-question" id="task-3-question"><p>假設 <code class="c9Bh_taU" dir="ltr">a = 5</code>，在 T=0 呼叫以下 Task，另一個程序在 T=5 觀察 a，此時 a 是多少？</p>
+<div class="cYM44ETV"><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre class="prismjs MPoBFjUb" dir="ltr"><code><span></span><span class="hljs-keyword">task</span><span> </span><span class="hljs-keyword">automatic</span><span> modify(</span><span class="hljs-keyword">ref</span><span> </span><span class="hljs-keyword">int</span><span> x);
+    x += </span><span class="hljs-number">10</span><span>;
+    #</span><span class="hljs-number">10</span><span>;
+    x += </span><span class="hljs-number">20</span><span>;
+</span><span class="hljs-keyword">endtask</span><span>
+
+</span><span class="hljs-comment">// T = 0</span><span>
+modify(a);</span></code></pre></div></div></div><fieldset aria-labelledby="task-3-question" disabled=""><label class="option"><input name="task-3" type="radio" value="0"/><span>35</span></label><label class="option"><input name="task-3" type="radio" value="1"/><span>15</span></label><label class="option"><input name="task-3" type="radio" value="2"/><span>5</span></label><label class="option"><input name="task-3" type="radio" value="3"/><span>10</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="task-3-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="task-3-explanation"><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">ref 直接參考 a，第一次加法立即使 a 變成 15，第二次加法尚未執行。</p></div></div></div><noscript><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">ref 直接參考 a，第一次加法立即使 a 變成 15，第二次加法尚未執行。</p></div></div></noscript></section><h3 class="section-heading">P80 · Question 4</h3><section aria-labelledby="task-4-question" class="quiz-card source-lesson" data-answer="0,1,2" data-multiple=""><div class="quiz-question" id="task-4-question"><p>以下關於 Task 與 Function 的參數及回傳機制，哪些敘述正確？（複選）</p></div><fieldset aria-labelledby="task-4-question" disabled=""><label class="option"><input name="task-4" type="checkbox" value="0"/><span>return 會立即離開目前的 Function。</span></label><label class="option"><input name="task-4" type="checkbox" value="1"/><span>inout 在呼叫時複製進入，結束時複製出去。</span></label><label class="option"><input name="task-4" type="checkbox" value="2"/><span>const ref 可以讀取原始變數，但不能透過該參數修改它。</span></label><label class="option"><input name="task-4" type="checkbox" value="3"/><span>output 參數每次被賦值時，都立即更新外部變數。</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="task-4-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="task-4-explanation"><p>`return` 會立即離開目前的 Function。, `inout` 在呼叫時複製進入，結束時複製出去。, `const ref` 可以讀取原始變數，但不能透過該參數修改它。</p><p>return 會結束該次 Function 呼叫，不再執行後續語句。</p><p>inout 同時具有 copy-in 與 copy-out 的語意。</p><p>const ref 提供唯讀參考，不需要採用一般傳值的複製語意。</p></div><noscript><p>`return` 會立即離開目前的 Function。, `inout` 在呼叫時複製進入，結束時複製出去。, `const ref` 可以讀取原始變數，但不能透過該參數修改它。</p><p>return 會結束該次 Function 呼叫，不再執行後續語句。</p><p>inout 同時具有 copy-in 與 copy-out 的語意。</p><p>const ref 提供唯讀參考，不需要採用一般傳值的複製語意。</p></noscript></section><h3 class="section-heading">P81 · Question 5</h3><section aria-labelledby="task-5-question" class="quiz-card source-lesson" data-answer="0"><div class="quiz-question" id="task-5-question"><p>以下 Function 呼叫 <code class="c9Bh_taU" dir="ltr">incrementer(.step(4))</code> 的回傳值為 4。</p>
+<div class="cYM44ETV"><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre class="prismjs MPoBFjUb" dir="ltr"><code><span></span><span class="hljs-keyword">function</span><span> </span><span class="hljs-keyword">int</span><span> incrementer(
+    </span><span class="hljs-keyword">int</span><span> count = </span><span class="hljs-number">0</span><span>,
+    </span><span class="hljs-keyword">int</span><span> step = </span><span class="hljs-number">1</span><span>
+);
+    </span><span class="hljs-keyword">return</span><span> count + step;
+</span><span class="hljs-keyword">endfunction</span><span></span></code></pre></div></div></div><fieldset aria-labelledby="task-5-question" disabled=""><label class="option"><input name="task-5" type="radio" value="0"/><span>正確</span></label><label class="option"><input name="task-5" type="radio" value="1"/><span>錯誤</span></label></fieldset><p class="quiz-status" data-correct="答對了！" role="status"></p><div class="quiz-actions"><button hidden="" type="button">Try again</button><button aria-controls="task-5-explanation" aria-expanded="false" hidden="" type="button">Show explanation</button></div><div class="quiz-explanation" hidden="" id="task-5-explanation"><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">count 未指定，因此使用預設值 0；step 指定為 4，所以回傳 0 + 4 = 4。</p></div></div></div><noscript><div style="gap: calc(var(--spacing, 0.25rem) * 0);;display:flex;flex-direction:column"><div class="source-box" style=";display:flex;flex-direction:column"><p style="color: var(--color-text-secondary);">count 未指定，因此使用預設值 0；step 指定為 4，所以回傳 0 + 4 = 4。</p></div></div></noscript></section><button class="quiz-reset-group" data-quiz-reset-group="" hidden="" type="button">重新測驗</button><p><a href="p79.html">P79 · Task and Function</a> · <a href="p81.html">Back to P81</a></p></section></main>
+</div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P33 · Vector Fill and Unsized Literals · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a aria-current="page" href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P33</p>
+<h1>Vector Fill and Unsized Literals</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>比較 Special Literal Value 與 Unsized Literal Constants，並操作向量填值示範。</p>
+</section>
+<span id="lesson-34"></span><article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<p>P33、P34 進入 <span><strong>Literal Value and Data Types（字面常數與資料型態）</strong></span> 的第一部分。</p>
+<p>這兩頁主要介紹 Enhanced Literals，也就是 SystemVerilog 如何更方便地表示常數、初始值、時間以及陣列內容。</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>頁數</p></th><th scope="col"><p>主題</p></th><th scope="col"><p>學習重點</p></th></tr><tr><td><p>P33</p></td><td><p>Special Literal Value</p></td><td><p><code>'0</code>、<code>'1</code>、<code>'x</code>、<code>'z</code></p></td></tr><tr><td><p>P33</p></td><td><p>Unsized Literal Constants</p></td><td><p>位元擴展、Signed Extension</p></td></tr><tr><td><p>P34</p></td><td><p>Time Literals</p></td><td><p>模擬時間與延遲</p></td></tr><tr><td><p>P34</p></td><td><p>Array Literals</p></td><td><p>陣列初始化與重複運算</p></td></tr></tbody></table></div>
+<h2 id="page-33"><strong>1. P33：Special Literal Value for Filling a Vector</strong></h2>
+<p>SystemVerilog 提供四種特殊的常數表示方式，可以根據指定的位元寬度，自動填滿整個向量。</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>語法</p></th><th scope="col"><p>意義</p></th></tr><tr><td><p><code>'0</code></p></td><td><p>所有 bit 填入 0</p></td></tr><tr><td><p><code>'1</code></p></td><td><p>所有 bit 填入 1</p></td></tr><tr><td><p><code>'x</code></p></td><td><p>所有 bit 填入 Unknown</p></td></tr><tr><td><p><code>'z</code></p></td><td><p>所有 bit 填入 High Impedance</p></td></tr></tbody></table></div>
+<h3><strong>傳統 Verilog 寫法</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>verilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="verilog code" tabindex="0"><code><span class="hljs-variable">reg </span><span>[</span><span class="hljs-literal">31</span><span>:</span><span class="hljs-literal">0</span><span>] </span><span class="hljs-variable">data</span><span>;
+
+</span><span class="hljs-variable">data </span><span class="hljs-keyword">= </span><span class="hljs-literal">32'hFFFFFFFF</span><span>;
+</span><span class="hljs-variable">data </span><span class="hljs-keyword">= </span><span class="hljs-literal">32'h00000000</span><span>;</span></code></pre>
+</div>
+<h3><strong>SystemVerilog 寫法</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'1</span>;</span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'0</span>;</span></span></code></pre>
+</div>
+<p>最大的好處就是不需要指定常數的位元寬度。</p>
+<section aria-labelledby="vector-fill-title" class="literal-demo" data-vector-demo="" id="vector-fill">
+<div id="vector-fill-title"><p><span><strong>向量填值示範</strong></span></p></div>
+<fieldset class="demo-options"><legend><figcaption>選擇 data 的位元寬度</figcaption></legend><label><input name="fill-width" type="radio" value="4"/><span>4-bit</span></label><label><input name="fill-width" type="radio" value="8"/><span>8-bit</span></label><label><input name="fill-width" type="radio" value="16"/><span>16-bit</span></label><label><input checked="" name="fill-width" type="radio" value="32"/><span>32-bit</span></label></fieldset>
+<fieldset class="demo-options"><legend><figcaption>選擇指定的常數</figcaption></legend><label><input name="fill-literal" type="radio" value="0"/><span>'0</span></label><label><input checked="" name="fill-literal" type="radio" value="1"/><span>'1</span></label><label><input name="fill-literal" type="radio" value="x"/><span>'x</span></label><label><input name="fill-literal" type="radio" value="z"/><span>'z</span></label></fieldset>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code>logic [31:0] data;
+data = '1;</code></pre>
+</div>
+<div aria-hidden="true" class="literal-cells" data-demo-cells=""><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span></div>
+<p aria-live="polite" class="demo-caption" data-demo-caption="">共 32 個 bit，自動填滿 1。</p>
+</section>
+<h3><strong>注意：</strong><code>1</code><strong> 和 </strong><code>'1</code><strong> 完全不同</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">1</span>;</span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'1</span>;</span></span></code></pre>
+</div>
+<div class="diagram literal-diagram"><div class="lesson-box"><p><span><strong>data = 1;</strong></span></p><div class="literal-cells static-bits"><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span></div><span>十進位 1</span></div><div class="lesson-box"><p><span><strong>data = '1;</strong></span></p><div class="literal-cells static-bits"><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span></div><span>無號解讀為十進位 255</span></div></div>
+<p>這個差異一定要記住。</p>
+<h3><strong>實際 RTL 應用</strong></h3>
+<p>例如參數化的 Counter：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">counter </span><span class="hljs-operator">#</span>(</span>
+<span>    <span class="hljs-keyword">parameter </span><span class="hljs-literal">WIDTH </span><span class="hljs-operator">= </span><span class="hljs-number">8</span></span>
+<span>)(</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span><span class="hljs-variable">clk</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span><span class="hljs-variable">rst_n</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-literal">WIDTH</span><span class="hljs-operator">-</span><span class="hljs-number">1</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">count</span></span>
+<span>);</span>
+<span></span>
+<span>    <span class="hljs-keyword">always_ff </span><span class="hljs-operator">@</span>(<span class="hljs-keyword">posedge </span><span class="hljs-variable">clk</span>) <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-keyword">if </span>(<span class="hljs-operator">!</span><span class="hljs-variable">rst_n</span>)</span>
+<span>            <span class="hljs-variable">count </span><span class="hljs-operator">&lt;= </span><span class="hljs-number">'0</span>;</span>
+<span>        <span class="hljs-keyword">else</span></span>
+<span><span class="hljs-keyword">            </span><span class="hljs-variable">count </span><span class="hljs-operator">&lt;= </span><span class="hljs-variable">count </span><span class="hljs-operator">+ </span><span class="hljs-number">1'b1</span>;</span>
+<span>    <span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p>這樣不管 <code>WIDTH</code> 設定為多少，Reset 都會自動將所有 bit 清除為 0。</p>
+<p>這是你在 RTL Coding Style 上可以直接採用的寫法。</p>
+<hr/>
+<h2 id="unsized-literal-constant-numbers"><strong>2. P33：Unsized Literal Constant Numbers</strong></h2>
+<p>這部分是在說：<span><strong>當常數沒有明確指定位元寬度時，SystemVerilog 如何進行位元填補。</strong></span></p>
+<p>講義提供了三個例子：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'h8x</span>;</span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'hz3</span>;</span>
+<span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-type">signed</span><span class="hljs-operator">'</span>(<span class="hljs-number">8'h8x</span>);</span></span></code></pre>
+</div>
+<h3><strong>範例一：一般 Zero Extension</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'h8x</span>;</span></span></code></pre>
+</div>
+<p>十六進位的一個數字代表 4 bits，因此：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>plaintext</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="plaintext code" tabindex="0"><code><span>8    x
+1000 xxxx</span></code></pre>
+</div>
+<p>當它指定給 32-bit 的 data 時，高位以 0 填補。</p>
+<div class="diagram literal-diagram"><div class="literal-cells static-bits"><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="8">8</span><span class="literal-cell" data-value="x">x</span></div><div class="literal-padding"><span>Zero padding（24 bits）</span><span>原始 8 bits</span></div></div>
+<p>結果：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-number">32'h0000008x</span></span></span></code></pre>
+</div>
+<h3><strong>範例二：Z Extension</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'hz3</span>;</span></span></code></pre>
+</div>
+<p>如果這類 based literal 的最左側數字是 <code>z</code>，不足的高位會使用 <code>z</code> 填補。</p>
+<div class="diagram literal-diagram"><div class="literal-cells static-bits"><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="3">3</span></div><div class="literal-padding"><span>Z padding（24 bits）</span><span>原始 8 bits</span></div></div>
+<p>結果：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-number">32'hzzzzzzz3</span></span></span></code></pre>
+</div>
+<p>如果最左側是 <code>x</code>，也會有類似的 X 填補行為。</p>
+<h3><strong>範例三：Sign Extension（符號擴展）</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-type">signed</span><span class="hljs-operator">'</span>(<span class="hljs-number">8'h8x</span>);</span></span></code></pre>
+</div>
+<p>這個例子比較重要。</p>
+<p>首先 <code>8'h8x</code> 的二進位表示為：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>plaintext</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="plaintext code" tabindex="0"><code><span>1000 xxxx</span></code></pre>
+</div>
+<p>接著 <code>signed'()</code> 將它轉換成 Signed 型態，但不改變原本的 8-bit 寬度。</p>
+<p>因為最高位 MSB 為 1，所以擴展成 32 bits 時，高位會以 1 填補。</p>
+<div class="diagram literal-diagram" id="sign-extension-diagram"><div class="diagram-track"><img alt="8 · x · 複製符號位 MSB = 1 · 原始資料" height="137" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%2073%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%22264%22%20y%3D%223%22%20width%3D%2234%22%20height%3D%2225%22%20rx%3D%224%22%20fill%3D%22%232563eb18%22%20stroke%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%22301%22%20y%3D%223%22%20width%3D%2234%22%20height%3D%2225%22%20rx%3D%224%22%20fill%3D%22%232563eb18%22%20stroke%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%22281%22%20y%3D%2220%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22318%22%20y%3D%2220%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Ex%3C%2Ftext%3E%3Cpath%20d%3D%22M269%2029%20V43%20H26%20V60%20M26%2043%20H235%20V60%22%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%22142%22%20y%3D%2236%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d97706%22%3E%E8%A4%87%E8%A3%BD%E7%AC%A6%E8%99%9F%E4%BD%8D%20MSB%20%3D%201%3C%2Ftext%3E%3Ctext%20x%3D%22282%22%20y%3D%2260%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99%3C%2Ftext%3E%3C%2Fsvg%3E" width="640"/><div class="literal-cells static-bits"><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="f">f</span><span class="literal-cell" data-value="8">8</span><span class="literal-cell" data-value="x">x</span></div></div></div>
+<p>結果：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-number">32'hFFFFFF8x</span></span></span></code></pre>
+</div>
+<h3><strong>三種擴展方式比較</strong></h3>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>原始寫法</p></th><th scope="col"><p>擴展結果</p></th></tr><tr><td><p><code>'h8x</code></p></td><td><p><code>0000008x</code></p></td></tr><tr><td><p><code>'hz3</code></p></td><td><p><code>zzzzzzz3</code></p></td></tr><tr><td><p><code>signed'(8'h8x)</code></p></td><td><p><code>FFFFFF8x</code></p></td></tr></tbody></table></div>
+<p>其中 Sign Extension 是你特別需要掌握的觀念，因為你的 CNN Accelerator 會涉及 INT8 乘法、INT32 累加以及量化運算。如果 Signed 與 Unsigned 處理錯誤，可能直接造成運算結果不正確。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-34">Quiz · P33–34 · Enhanced Literals</a></p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p><code>'0</code>、<code>'1</code>、<code>'x</code>、<code>'z</code> 會依目標寬度填滿向量。判讀未定寬常數時，區分 Zero Extension、X/Z Extension 和 Sign Extension。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p31.html" rel="prev">← P31 · Using a Package</a><a href="p34.html" rel="next">P34 · Time and Array Literals →</a></nav>
+</main>
+</div>
+</body>
+</html>

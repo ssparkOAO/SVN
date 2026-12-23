@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P26 · Enhanced Port Declarations · Design Hierarchy</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a aria-current="page" href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Design Hierarchy · P26</p>
+<h1>Enhanced Port Declarations</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>比較 Non-ANSI 與 ANSI 寫法，練習判讀省略宣告時的埠方向與位元寬度。</p>
+</section>
+<p class="source-question"><a href="p25.html#lesson">Original question · P25</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-26"><strong>2. P26：Enhanced Port Declarations</strong></h2>
+<p>這一頁主要介紹 SystemVerilog 如何簡化 Module 的 Port 宣告，以及省略宣告時的預設規則。</p>
+<h3><strong>傳統 Verilog 寫法（講義左側）</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>verilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">module </span><span class="hljs-type">accum</span><span>(</span><span class="hljs-variable">data</span><span>, </span><span class="hljs-variable">result</span><span>, </span><span class="hljs-variable">co</span><span>, </span><span class="hljs-variable">a</span><span>, </span><span class="hljs-variable">b</span><span>);
+
+    </span><span class="hljs-keyword">inout  </span><span>[</span><span class="hljs-number">31</span><span>:</span><span class="hljs-number">0</span><span>] </span><span class="hljs-variable">data</span><span>;
+    </span><span class="hljs-keyword">output </span><span>[</span><span class="hljs-number">31</span><span>:</span><span class="hljs-number">0</span><span>] </span><span class="hljs-variable">result</span><span>;
+    </span><span class="hljs-keyword">output        </span><span class="hljs-variable">co</span><span>;
+    </span><span class="hljs-keyword">input  </span><span>[</span><span class="hljs-number">31</span><span>:</span><span class="hljs-number">0</span><span>] </span><span class="hljs-variable">a</span><span>, </span><span class="hljs-variable">b</span><span>;
+
+    </span><span class="hljs-keyword">wire </span><span>[</span><span class="hljs-number">31</span><span>:</span><span class="hljs-number">0</span><span>] </span><span class="hljs-variable">data</span><span>;
+    </span><span class="hljs-keyword">reg</span> <span class="hljs-variable">co</span><span>;
+
+</span><span class="hljs-keyword">endmodule</span></code></pre>
+</div>
+<p>這種寫法將 Port 名稱、方向與資料型態分開宣告，稱為 <span><strong>Non-ANSI Style</strong></span>。</p>
+<h3><strong>SystemVerilog 寫法（講義右側）</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">accum</span>(</span>
+<span>    <span class="hljs-keyword">inout  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">result</span>,</span>
+<span>           <span class="hljs-type">logic        </span><span class="hljs-variable">co</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>, <span class="hljs-variable">b</span></span>
+<span>);</span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p>將 Port 的方向、資料型態、位元寬度及名稱直接寫在一起，稱為 <span><strong>ANSI Style</strong></span>。</p>
+<p>補充一下，ANSI Style 在 Verilog-2001 就已經存在，並不是 SystemVerilog 才新增的，SystemVerilog 則進一步擴充了資料型態及宣告能力。</p>
+<h3 id="port-default"><strong>重點一：Port Direction 的預設值</strong></h3>
+<p>講義有特別標記：</p>
+<blockquote><p>Default port direction of inout</p></blockquote>
+<p>意思是在 ANSI-style Port 宣告中，如果第一個 Port 沒有指定方向，預設方向為 <code>inout</code>。</p>
+<p>例如：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">example</span>(</span>
+<span>    <span class="hljs-type">logic </span><span class="hljs-variable">a</span>,</span>
+<span>    <span class="hljs-type">logic </span><span class="hljs-variable">b</span></span>
+<span>);</span></span></code></pre>
+</div>
+<p>這裡的 <code>a</code>、<code>b</code> 都會是 <code>inout</code> Port，而不是 <code>input</code>。</p>
+<p>不過實務上不建議依賴這個預設規則，應該明確寫出方向。</p>
+<h3 id="port-inheritance"><strong>重點二：後續 Port 繼承前一個 Port 的方向</strong></h3>
+<p>這才是這頁最值得注意的地方。</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">accum</span>(</span>
+<span>    <span class="hljs-keyword">inout  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">result</span>,</span>
+<span>           <span class="hljs-type">logic        </span><span class="hljs-variable">co</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>, <span class="hljs-variable">b</span></span>
+<span>);</span></span></code></pre>
+</div>
+<p>編譯器會如何解讀？</p>
+<figure class="diagram"><img alt="inout · logic [31:0] data, · output · logic [31:0] result, · logic        co, · input · logic [31:0] a, · b" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20180%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%22328%22%20height%3D%22164%22%20rx%3D%226%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.07%22%2F%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2213%22%3E%3Ctext%20x%3D%2215%22%20y%3D%2232%22%20fill%3D%22%232563eb%22%3Einout%3C%2Ftext%3E%3Ctext%20x%3D%2284%22%20y%3D%2232%22%20fill%3D%22currentColor%22%3Elogic%20%5B31%3A0%5D%20data%2C%3C%2Ftext%3E%3Ctext%20x%3D%2215%22%20y%3D%2261%22%20fill%3D%22%2316a34a%22%3Eoutput%3C%2Ftext%3E%3Ctext%20x%3D%2284%22%20y%3D%2261%22%20fill%3D%22currentColor%22%3Elogic%20%5B31%3A0%5D%20result%2C%3C%2Ftext%3E%3Ctext%20x%3D%2284%22%20y%3D%2290%22%20fill%3D%22currentColor%22%3Elogic%20%20%20%20%20%20%20%20co%2C%3C%2Ftext%3E%3Ctext%20x%3D%2215%22%20y%3D%22120%22%20fill%3D%22%23d97706%22%3Einput%3C%2Ftext%3E%3Ctext%20x%3D%2284%22%20y%3D%22120%22%20fill%3D%22currentColor%22%3Elogic%20%5B31%3A0%5D%20a%2C%3C%2Ftext%3E%3Ctext%20x%3D%22188%22%20y%3D%22149%22%20fill%3D%22currentColor%22%3Eb%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M39%2066%20V85%20H74%22%20fill%3D%22none%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M69%2081%20L74%2085%20L69%2089%22%20fill%3D%22none%22%20stroke%3D%22%2316a34a%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M39%20126%20V144%20H178%22%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M173%20140%20L178%20144%20L173%20148%22%20fill%3D%22none%22%20stroke%3D%22%23d97706%22%20stroke-width%3D%221.6%22%2F%3E%3C%2Fsvg%3E" style="aspect-ratio:734 / 389"/><figcaption>co 繼承 output 方向；b 繼承 a 的方向及資料型態。</figcaption></figure>
+<p>完整展開後如下：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">accum</span>(</span>
+<span>    <span class="hljs-keyword">inout  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">result</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic        </span><span class="hljs-variable">co</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b</span></span>
+<span>);</span></span></code></pre>
+</div>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>Port</p></th><th scope="col"><p>Direction</p></th><th scope="col"><p>Width</p></th></tr><tr><td><p>data</p></td><td><p>inout</p></td><td><p>32 bits</p></td></tr><tr><td><p>result</p></td><td><p>output</p></td><td><p>32 bits</p></td></tr><tr><td><p>co</p></td><td><p>output</p></td><td><p>1 bit</p></td></tr><tr><td><p>a</p></td><td><p>input</p></td><td><p>32 bits</p></td></tr><tr><td><p>b</p></td><td><p>input</p></td><td><p>32 bits</p></td></tr></tbody></table></div>
+<p>注意 <code>co</code> 雖然繼承了 <code>output</code>，但因為重新指定了 <code>logic</code> 且沒有指定位元範圍，所以是 1 bit，而不是 32 bits。</p>
+<p>另外，<code>inout logic</code> 在這裡仍是 net port，不能單純認為所有 <code>logic</code> 都是 variable。這部分等讀到 Data Types 時，我們再詳細討論。</p>
+<h2 id="coding-style"><strong>3. 實務上建議的 Coding Style</strong></h2>
+<p>因為你近期也要做 RTL 程式碼重構，我會建議每個 Port 都完整宣告方向與資料型態，例如：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">counter </span><span class="hljs-operator">#</span>(</span>
+<span>    <span class="hljs-keyword">parameter </span><span class="hljs-literal">WIDTH </span><span class="hljs-operator">= </span><span class="hljs-number">8</span></span>
+<span>)(</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic             </span><span class="hljs-variable">clk</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic             </span><span class="hljs-variable">rst_n</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic             </span><span class="hljs-variable">en</span>,</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-literal">WIDTH</span><span class="hljs-operator">-</span><span class="hljs-number">1</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">count</span></span>
+<span>);</span></span></code></pre>
+</div>
+<p>雖然可以省略部分宣告，但完整寫出來的可讀性更好，也比較不容易在新增或修改 Port 時發生錯誤。</p>
+<p class="quiz-link"><a href="quiz.html#quiz">Quiz · P26 · Enhanced Port Declarations</a></p>
+<p><span><strong>這兩頁的學習重要性：</strong></span></p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>觀念</p></th><th scope="col"><p>RTL Design</p></th><th scope="col"><p>UVM 先備知識</p></th></tr><tr><td><p>Nested Module</p></td><td><p>低</p></td><td><p>低</p></td></tr><tr><td><p>Enhanced Port Declaration</p></td><td><p>高</p></td><td><p>中</p></td></tr></tbody></table></div>
+<p>這兩頁理解即可，接下來真正值得花時間的是 <code>logic</code>、<code>bit</code>、<code>struct</code>、<code>enum</code>、<code>typedef</code>、Packed Array 與 Unpacked Array。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>ANSI 寫法可把方向、型態、寬度和名稱寫在一起。判讀省略的宣告時，要分別確認方向與位元寬度。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p25.html" rel="prev">← P25 · Nested Module Declarations</a><a href="p27.html" rel="next">P27 · Named Ending Statements →</a></nav>
+</main>
+</div>
+</body>
+</html>

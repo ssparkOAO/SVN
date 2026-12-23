@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P31 · Using a Package · Design Hierarchy</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a aria-current="page" href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Design Hierarchy · P31</p>
+<h1>Using a Package</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>從 <code>definitions</code> 範例閱讀 <code>typedef</code> 和函式，練習用 <code>::</code> 與 <code>import</code> 引用成員。</p>
+</section>
+<p class="source-question"><a href="p30.html#lesson-31">Original question · P30</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-31"><strong>3. P31：講義中的 Package 範例</strong></h2>
+<p>這一頁左邊定義了一個叫作 <code>definitions</code> 的 Package，裡面主要包含三個東西：</p>
+<div class="lesson-box"><p><span><strong>package definitions</strong></span></p><div class="lesson-box"><p><span><strong>① Enumeration</strong></span></p><p>state_t：自訂 FSM 狀態型態</p></div><div class="lesson-box"><p><span><strong>② Structure</strong></span></p><p>Complex：自訂複數資料型態</p></div><div class="lesson-box"><p><span><strong>③ Function</strong></span></p><p>Complex_add：複數加法函式</p></div></div>
+<p>由於你目前對 <code>typedef</code>、<code>enum</code> 和 <code>struct</code> 還不太熟悉，我們先簡單理解它們在這裡的用途，之後進入 Data Types 章節再詳細學習。</p>
+<h3><strong>① typedef enum</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">typedef enum </span>{<span class="hljs-literal">ST0</span>, <span class="hljs-literal">ST1</span>, <span class="hljs-literal">ST2</span>} <span class="hljs-variable">state_t</span>;</span></span></code></pre>
+</div>
+<p>可以拆成三個部分理解。</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>語法</p></th><th scope="col"><p>意義</p></th></tr><tr><td><p><code>typedef</code></p></td><td><p>定義資料型態的名稱</p></td></tr><tr><td><p><code>enum</code></p></td><td><p>列舉允許的數值</p></td></tr><tr><td><p><code>state_t</code></p></td><td><p>自訂資料型態的名稱</p></td></tr></tbody></table></div>
+<p>原本你可能會這樣撰寫 FSM：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>verilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">localparam </span><span>ST0 </span><span class="hljs-keyword">= </span><span>2'd0</span><span>;
+</span><span class="hljs-keyword">localparam </span><span>ST1 </span><span class="hljs-keyword">= </span><span>2'd1</span><span>;
+</span><span class="hljs-keyword">localparam </span><span>ST2 </span><span class="hljs-keyword">= </span><span>2'd2</span><span>;
+
+</span><span class="hljs-variable">reg </span><span>[</span><span>1</span><span>:</span><span>0</span><span>] </span><span class="hljs-variable">State</span><span>;</span></code></pre>
+</div>
+<p>SystemVerilog 則可以寫成：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">typedef enum </span><span class="hljs-type">logic </span>[<span class="hljs-number">1</span>:<span class="hljs-number">0</span>] {</span>
+<span>    <span class="hljs-literal">ST0</span>,</span>
+<span>    <span class="hljs-literal">ST1</span>,</span>
+<span>    <span class="hljs-literal">ST2</span></span>
+<span>} <span class="hljs-variable">state_t</span>;</span>
+<span></span>
+<span><span class="hljs-type">state_t </span><span class="hljs-variable">State</span>;</span></span></code></pre>
+</div>
+<p>此時 <code>state_t</code> 就是一種自訂資料型態，可以像 <code>logic</code>、<code>int</code> 一樣用來宣告變數。</p>
+<p>注意，我這裡額外加上了 <code>logic [1:0]</code>，明確指定 FSM 的位元寬度；講義原本沒有指定，因此預設基底型態是 32-bit 的 <code>int</code>。</p>
+<h3><strong>② typedef struct</strong></h3>
+<p>講義想要定義一個複數的資料型態，概念如下：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">typedef struct </span>{</span>
+<span>    <span class="hljs-type">shortreal </span><span class="hljs-variable">i</span>;</span>
+<span>    <span class="hljs-type">shortreal </span><span class="hljs-variable">r</span>;</span>
+<span>} <span class="hljs-variable">Complex</span>;</span></span></code></pre>
+</div>
+<p><code>struct</code> 的用途是將不同的資料組合成一個資料結構。</p>
+<p>例如數學上的複數：</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>j</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">Z=r+ji</annotation></semantics></math>
+<div class="lesson-box"><p>Complex</p><div class="lesson-grid"><div><div class="lesson-box"><p><span><strong>r</strong></span></p><span>Real part</span><strong class="lesson-stat"><strong>3.0</strong></strong></div></div><div><div class="lesson-box"><p><span><strong>i</strong></span></p><span>Imaginary part</span><strong class="lesson-stat"><strong>2.0</strong></strong></div></div></div><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">Z=3+2j</annotation></semantics></math></div>
+<p>之後就可以使用：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">Complex </span><span class="hljs-variable">a</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">initial begin</span></span>
+<span><span class="hljs-keyword">    </span><span class="hljs-variable">a</span>.<span class="hljs-attr">r </span><span class="hljs-operator">= </span><span class="hljs-number">3.0</span>;</span>
+<span>    <span class="hljs-variable">a</span>.<span class="hljs-attr">i </span><span class="hljs-operator">= </span><span class="hljs-number">2.0</span>;</span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre>
+</div>
+<p>原本需要兩個獨立變數，現在可以將它們統整在 <code>a</code> 這個變數裡面。</p>
+<p>**補充：**講義使用了 <code>float</code>，但標準 SystemVerilog 沒有內建的 <code>float</code> 資料型態，因此我改用 32-bit 浮點型態 <code>shortreal</code>。這個範例適合理解資料結構與模擬，不代表 FPGA 綜合工具能直接綜合浮點運算。</p>
+<h3><strong>③ Function</strong></h3>
+<p>講義接著定義一個複數加法的 Function。</p>
+<p>我將講義中不完整的函式宣告修正成以下寫法：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">function automatic </span><span class="hljs-type">Complex </span><span class="hljs-title">Complex_add</span>(</span>
+<span>    <span class="hljs-keyword">input </span><span class="hljs-type">Complex </span><span class="hljs-variable">a</span>,</span>
+<span>    <span class="hljs-keyword">input </span><span class="hljs-type">Complex </span><span class="hljs-variable">b</span></span>
+<span>);</span>
+<span>    <span class="hljs-type">Complex </span><span class="hljs-variable">add</span>;</span>
+<span></span>
+<span>    <span class="hljs-variable">add</span>.<span class="hljs-attr">r </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>.<span class="hljs-attr">r </span><span class="hljs-operator">+ </span><span class="hljs-variable">b</span>.<span class="hljs-attr">r</span>;</span>
+<span>    <span class="hljs-variable">add</span>.<span class="hljs-attr">i </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>.<span class="hljs-attr">i </span><span class="hljs-operator">+ </span><span class="hljs-variable">b</span>.<span class="hljs-attr">i</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">return </span><span class="hljs-variable">add</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">endfunction</span></span></span></code></pre>
+</div>
+<p>運算概念就是：</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>r</mi></msub><mo>+</mo><mi>j</mi><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mi>r</mi></msub><mo>+</mo><mi>j</mi><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_r+ja_i)+(b_r+jb_i)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>r</mi></msub><mo>+</mo><msub><mi>b</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>j</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">=(a_r+b_r)+j(a_i+b_i)</annotation></semantics></math>
+<p>這個 Function 的輸入與輸出都是前面透過 <code>struct</code> 自訂的 <code>Complex</code> 資料型態。</p>
+<p>因此，P31 左邊的重點並不是複數加法本身，而是 <span><strong>Package 可以將資料型態與相關函式一起封裝，讓其他 Module 共用。</strong></span></p>
+<hr/>
+<h2 id="using-packages"><strong>4. P31：如何使用 Package？</strong></h2>
+<p>講義右邊提供了兩種方法。</p>
+<h3><strong>方法一：Scope Resolution Operator </strong><code>::</code></h3>
+<p>假設已經定義好以下 Package：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">package </span><span class="hljs-type">definitions</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">typedef enum </span>{<span class="hljs-literal">ST0</span>, <span class="hljs-literal">ST1</span>, <span class="hljs-literal">ST2</span>} <span class="hljs-variable">state_t</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">endpackage</span></span></span></code></pre>
+</div>
+<p>在其他 Module 裡面可以這樣使用：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">controller</span>();</span>
+<span></span>
+<span>    <span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-type">state_t </span><span class="hljs-variable">State</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">always_comb begin</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-keyword">case </span>(<span class="hljs-variable">State</span>)</span>
+<span>            <span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-literal">ST0</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">            </span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-literal">ST1</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">            </span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-literal">ST2</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-keyword">endcase</span></span>
+<span><span class="hljs-keyword">    </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p><code>::</code> 稱為 <span><strong>Scope Resolution Operator（作用域解析運算子）</strong></span>。</p>
+<div class="diagram package-diagram" id="package-scope-diagram"><div class="diagram-track"><div class="diagram-tokens scope-tokens"><p class="diagram-port" style="--token-position:23.4375%">definitions</p><h2 class="diagram-operator" style="--token-position:37.5%"><strong>::</strong></h2><p class="diagram-signal" style="--token-position:53.125%">state_t</p><p class="diagram-variable" style="--token-position:73.4375%">State</p><p style="--token-position:85%">;</p></div><img alt="Package 名稱 · 資料型態 · 變數名稱" height="106" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20320%2055%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M75%200%20V17%20M170%200%20V17%20M235%200%20V17%22%20fill%3D%22none%22%20stroke%3D%22%23888888%22%2F%3E%3Ctext%20x%3D%2275%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22%232563eb%22%3EPackage%20%E5%90%8D%E7%A8%B1%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22%2316a34a%22%3E%E8%B3%87%E6%96%99%E5%9E%8B%E6%85%8B%3C%2Ftext%3E%3Ctext%20x%3D%22253%22%20y%3D%2232%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22%23d97706%22%3E%E8%AE%8A%E6%95%B8%E5%90%8D%E7%A8%B1%3C%2Ftext%3E%3C%2Fsvg%3E" width="614"/></div></div>
+<p>可以將它理解成：</p>
+<p>從 <code>definitions</code> 這個 Package 裡面，取得 <code>state_t</code> 這個資料型態，再宣告一個叫作 <code>State</code> 的變數。</p>
+<h3><strong>方法二：Wildcard Import </strong><code>import package::*</code></h3>
+<p>如果每次都要寫 <code>definitions::</code>，程式碼可能會變得很長。</p>
+<p>所以講義提供另一種方式：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">import </span><span class="hljs-title">definitions</span><span class="hljs-operator">::*</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">module </span><span class="hljs-type">controller</span>();</span>
+<span></span>
+<span>    <span class="hljs-type">state_t </span><span class="hljs-variable">State</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">always_comb begin</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-keyword">case </span>(<span class="hljs-variable">State</span>)</span>
+<span>            <span class="hljs-literal">ST0</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">            </span><span class="hljs-literal">ST1</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">            </span><span class="hljs-literal">ST2</span>: <span class="hljs-keyword">begin</span></span>
+<span><span class="hljs-keyword">                </span><span class="hljs-comment">// ...</span></span>
+<span><span class="hljs-comment">            </span><span class="hljs-keyword">end</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-keyword">endcase</span></span>
+<span><span class="hljs-keyword">    </span><span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p>這裡的 <code>*</code> 表示可以透過名稱引用該 Package 中可匯入的成員，不需要每次都寫 Package 名稱。</p>
+<p>兩種方式比較：</p>
+<div class="lesson-comparison"><div><span>使用 ::</span><div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-type">state_t </span><span class="hljs-variable">State</span>;</span>
+<span></span>
+<span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-literal">ST0</span></span></span></code></pre>
+</div></div><div><span>使用 import</span><div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">import </span><span class="hljs-title">definitions</span><span class="hljs-operator">::*</span>;</span>
+<span></span>
+<span><span class="hljs-type">state_t </span><span class="hljs-variable">State</span>;</span>
+<span></span>
+<span><span class="hljs-literal">ST0</span></span></span></code></pre>
+</div></div></div>
+<p>另外還有一種講義沒有提到的方式，就是只匯入需要的成員：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">import </span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-variable">state_t</span>;</span>
+<span><span class="hljs-keyword">import </span><span class="hljs-title">definitions</span><span class="hljs-operator">::</span><span class="hljs-literal">ST0</span>;</span></span></code></pre>
+</div>
+<p>這樣可以降低不同 Package 之間的命名衝突。</p>
+<hr/>
+<h2 id="package-uvm"><strong>5. Package 和未來 UVM 的關係</strong></h2>
+<p>為什麼我認為這兩頁值得仔細學習？因為你之後上 UVM 課程，很快就會看到：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">import </span><span class="hljs-title">uvm_pkg</span><span class="hljs-operator">::*</span>;</span></span></code></pre>
+</div>
+<p>其中 <code>uvm_pkg</code> 就是 UVM 的 Package，包含大量已經定義好的 Class、Function 和資料型態。</p>
+<p>例如：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">import </span><span class="hljs-title">uvm_pkg</span><span class="hljs-operator">::*</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">class </span><span class="hljs-type">my_driver </span><span class="hljs-keyword">extends </span><span class="hljs-type">uvm_driver</span>;</span>
+<span></span>
+<span>    <span class="hljs-comment">// ...</span></span>
+<span></span>
+<span><span class="hljs-keyword">endclass</span></span></span></code></pre>
+</div>
+<p>如果沒有使用 <code>import</code>，也可以用作用域解析的方式引用這個類別：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">class </span><span class="hljs-type">my_driver </span><span class="hljs-keyword">extends </span><span class="hljs-type">uvm_pkg</span><span class="hljs-operator">::</span><span class="hljs-variable">uvm_driver</span>;</span>
+<span></span>
+<span>    <span class="hljs-comment">// ...</span></span>
+<span></span>
+<span><span class="hljs-keyword">endclass</span></span></span></code></pre>
+</div>
+<p>這就是你現在正在學習的 <code>import</code> 和 <code>::</code> 的實際應用。</p>
+<p>所以現在學習的語法並不是單純為了簡化 RTL 程式碼，而是在建立未來閱讀 UVM 程式碼的基礎。</p>
+<h2 id="compile-order"><strong>6. 實務上檔案如何管理？</strong></h2>
+<p>以你的超解析專案為例，未來可以考慮將共用定義整理成：</p>
+<div class="lesson-box file-tree"><div class="lesson-row"><p><span><strong>rtl/</strong></span></p></div><ul><li><div class="lesson-row"><p>sr_pkg.sv</p><span>共用參數與資料型態</span></div></li>
+<li><div class="lesson-row"><p>sr_top.sv</p><span>Top Module</span></div></li>
+<li><div class="lesson-row"><p>conv1.sv</p><span>第一層卷積</span></div></li>
+<li><div class="lesson-row"><p>conv2.sv</p><span>第二層卷積</span></div></li>
+<li><div class="lesson-row"><p>pixel_shuffle.sv</p><span>Pixel Shuffle</span></div></li></ul></div>
+<p>不過要特別注意 <span><strong>Compile Order（編譯順序）</strong></span>：必須先編譯 Package，再編譯使用該 Package 的 Module。</p>
+<p>在 Vivado 使用 SystemVerilog 時，也要確認檔案型態為 SystemVerilog，而不是一般 Verilog。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-31">Quiz · P30–31 · Packages</a></p>
+<h2><strong>8. 這兩頁的學習重點</strong></h2>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>觀念</p></th><th scope="col"><p>RTL Design</p></th><th scope="col"><p>UVM</p></th></tr><tr><td><p>Package 定義</p></td><td><p>★★★★★</p></td><td><p>★★★★★</p></td></tr><tr><td><p><code>::</code></p></td><td><p>★★★★☆</p></td><td><p>★★★★★</p></td></tr><tr><td><p><code>import</code></p></td><td><p>★★★★★</p></td><td><p>★★★★★</p></td></tr><tr><td><p><code>typedef enum</code></p></td><td><p>★★★★★</p></td><td><p>★★★★☆</p></td></tr><tr><td><p><code>typedef struct</code></p></td><td><p>★★★★☆</p></td><td><p>★★★★☆</p></td></tr></tbody></table></div>
+<p>現階段你先記住三個基本語法即可：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-comment">// 定義</span></span>
+<span><span class="hljs-keyword">package </span><span class="hljs-type">my_pkg</span>;</span>
+<span>    ...</span>
+<span><span class="hljs-keyword">endpackage</span></span>
+<span></span>
+<span><span class="hljs-comment">// 指定作用域引用</span></span>
+<span><span class="hljs-title">my_pkg</span><span class="hljs-operator">::</span><span class="hljs-type">data_t </span><span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-comment">// 匯入後引用</span></span>
+<span><span class="hljs-keyword">import </span><span class="hljs-title">my_pkg</span><span class="hljs-operator">::*</span>;</span>
+<span><span class="hljs-type">data_t </span><span class="hljs-variable">data</span>;</span></span></code></pre>
+</div>
+<p>至於 <code>struct</code>、<code>enum</code>、<code>typedef</code> 的詳細行為不用急著在這裡全部理解，因為接下來講義的 <span><strong>Literal Value and Data Types</strong></span> 就會正式進入這些內容。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>可透過 <code>package_name::member</code> 指定成員，也可用 <code>import</code> 匯入。編譯時先處理 Package，再處理引用它的 Module。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p30.html" rel="prev">← P30 · What is Package?</a><a href="p33.html" rel="next">P33 · Vector Fill and Unsized Literals →</a></nav>
+</main>
+</div>
+</body>
+</html>

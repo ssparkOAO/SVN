@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>Overview · SystemVerilog</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a aria-current="page" href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<h1>SystemVerilog</h1>
+</header>
+<section aria-labelledby="page-overview">
+<h2 class="section-heading" id="page-overview">Design Hierarchy</h2>
+<ul class="overview-list">
+<li>
+<a class="overview-page" href="p25.html">
+<span class="nav-page">P25</span>
+<span><strong>Nested Module Declarations</strong><span class="overview-description">比較獨立與巢狀宣告的作用域。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p26.html">
+<span class="nav-page">P26</span>
+<span><strong>Enhanced Port Declarations</strong><span class="overview-description">比較 Non-ANSI 與 ANSI 寫法，練習判讀省略宣告時的埠方向與位元寬度。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p27.html">
+<span class="nav-page">P27</span>
+<span><strong>Named Ending Statements</strong><span class="overview-description">看懂 <code>end</code> 和 <code>endmodule</code> 後面的名稱如何對應開頭。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p28.html">
+<span class="nav-page">P28</span>
+<span><strong>Simplified Netlists of Module Instances</strong><span class="overview-description">比較明確連接、<code>.name</code> 和 <code>.*</code> 的寫法。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p29.html">
+<span class="nav-page">P29</span>
+<span><strong>ALU Example</strong><span class="overview-description">沿著連接圖追蹤子模組的埠連接。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p30.html">
+<span class="nav-page">P30</span>
+<span><strong>What is Package?</strong><span class="overview-description">認識 Package 共用宣告的用途，比較 Package 和 Module，並閱讀基本定義。</span></span>
+</a>
+</li>
+<li>
+<a class="overview-page" href="p31.html">
+<span class="nav-page">P31</span>
+<span><strong>Using a Package</strong><span class="overview-description">從 <code>definitions</code> 範例閱讀 <code>typedef</code> 和函式，練習用 <code>::</code> 與 <code>import</code> 引用成員。</span></span>
+</a>
+</li>
+</ul>
+</section>
+<section aria-labelledby="procedural-heading" id="procedural-overview"><h2 class="section-heading" id="procedural-heading">Procedural Statements and Blocks</h2><ul class="overview-list"><li><a class="overview-page" href="p57.html"><span class="nav-page">P57</span><span><strong>Operator and Expression</strong><span class="overview-description">先閱讀本組大綱，再依序查看 Assignment、Conditional、Unary、Binary 和 Module Path Operators。</span></span></a></li><li><a class="overview-page" href="p58.html"><span class="nav-page">P58</span><span><strong>Blocking and Nonblocking Assignment</strong><span class="overview-description">比較 Blocking 與 Nonblocking 的資料更新順序，操作 Clock 模擬並閱讀 RTL Coding Style。</span></span></a></li><li><a class="overview-page" href="p59.html"><span class="nav-page">P59</span><span><strong>The New Operators (1/2)</strong><span class="overview-description">查看 Compound Assignment Operators 的等效寫法，以及原始 MAC 和計數範例。</span></span></a></li><li><a class="overview-page" href="p60.html"><span class="nav-page">P60</span><span><strong>The New Operators (2/2)</strong><span class="overview-description">比較 Post-increment、Pre-increment 與 Decrement，閱讀 for loop 的寫法。</span></span></a></li><li><a class="overview-page" href="p61.html"><span class="nav-page">P61</span><span><strong>Wildcard Equality and Inequality</strong><span class="overview-description">依序閱讀 Logical、Case 和 Wildcard Equality 的原始說明、比較表與示意圖。</span></span></a></li><li><a class="overview-page" href="p62.html"><span class="nav-page">P62</span><span><strong>SystemVerilog Procedural Statements</strong><span class="overview-description">閱讀 Enhanced for、do...while、foreach、Jump Statements、Unique 和 Priority，最後查看整組學習重點。</span></span></a></li><li><a class="overview-page" href="p63.html"><span class="nav-page">P63</span><span><strong>Enhanced for Loop</strong><span class="overview-description">閱讀 P63～P66 的教學大綱，查看 for loop 的 Variable Scope 與多個初始化及更新運算。</span></span></a></li><li><a class="overview-page" href="p64.html"><span class="nav-page">P64</span><span><strong>do...while Loop</strong><span class="overview-description">閱讀 do...while 範例，再切換迴圈種類與 i 的初始值，比較執行次數和最終數值。</span></span></a></li><li><a class="overview-page" href="p65.html"><span class="nav-page">P65</span><span><strong>foreach Loop</strong><span class="overview-description">依序閱讀二維 Array 宣告與 foreach，操作滑桿、步進和播放，觀察 24 個元素的遍歷順序。</span></span></a></li><li><a class="overview-page" href="p66.html"><span class="nav-page">P66</span><span><strong>New Jump Statements</strong><span class="overview-description">比較 continue、break、return，接著閱讀原始 RTL／Testbench 迴圈補充與整組複習重點。</span></span></a></li><li><a class="overview-page" href="p67.html"><span class="nav-page">P67</span><span><strong>Unique / Priority (1/5)</strong><span class="overview-description">閱讀 P67～P72 的教學大綱，再比較 Full Case、Parallel Case 與 SystemVerilog 的檢查。</span></span></a></li><li><a class="overview-page" href="p68.html"><span class="nav-page">P68</span><span><strong>Unique / Priority (2/5)</strong><span class="overview-description">閱讀 unique case 的條件與右側範例。</span></span></a></li><li><a class="overview-page" href="p69.html"><span class="nav-page">P69</span><span><strong>Unique / Priority (3/5)</strong><span class="overview-description">閱讀 priority case，操作 IRQ，再對照波形示意。</span></span></a></li><li><a class="overview-page" href="p70.html"><span class="nav-page">P70</span><span><strong>Unique / Priority (4/5)</strong><span class="overview-description">比較 unique if 與 case，閱讀 RTL Coding Style。</span></span></a></li><li><a class="overview-page" href="p71.html"><span class="nav-page">P71</span><span><strong>Unique / Priority (5/5)</strong><span class="overview-description">閱讀 priority if，對照 unique、unique0 與 priority 的完整比較。</span></span></a></li><li><a class="overview-page" href="p72.html"><span class="nav-page">P72</span><span><strong>Procedural Blocks</strong><span class="overview-description">區分 Statement 與 Block，再對照 begin...end 和並行程序。</span></span></a></li><li><a class="overview-page" href="p73.html"><span class="nav-page">P73</span><span><strong>Procedural Blocks</strong><span class="overview-description">閱讀 P73～P78 的教學大綱，區分 initial、always 與新的 Procedural Blocks。</span></span></a></li><li><a class="overview-page" href="p74.html"><span class="nav-page">P74</span><span><strong>always_comb (1/2)</strong><span class="overview-description">閱讀 always_comb 的組合邏輯範例與賦值方式。</span></span></a></li><li><a class="overview-page" href="p75.html"><span class="nav-page">P75</span><span><strong>always_comb (2/2)</strong><span class="overview-description">閱讀 FSM 的 NextState 計算，操作 Next Clock 和 Reset。</span></span></a></li><li><a class="overview-page" href="p76.html"><span class="nav-page">P76</span><span><strong>always_comb vs. always @*</strong><span class="overview-description">比較 always_comb 與 always @* 的執行與敏感度差異。</span></span></a></li><li><a class="overview-page" href="p77.html"><span class="nav-page">P77</span><span><strong>always_ff</strong><span class="overview-description">閱讀 always_ff 的 Clock、Reset 和 Nonblocking Assignment 範例。</span></span></a></li><li><a class="overview-page" href="p78.html"><span class="nav-page">P78</span><span><strong>always_latch</strong><span class="overview-description">閱讀 always_latch，操作 d、Enable 與 Clock，比較三種 Block。</span></span></a></li><li><a class="overview-page" href="p79.html"><span class="nav-page">P79</span><span><strong>Enhancements to Tasks and Functions (1/3)</strong><span class="overview-description">閱讀 P79～P81 的教學大綱，比較 Task、Function、Named Arguments 和 Void Function。</span></span></a></li><li><a class="overview-page" href="p80.html"><span class="nav-page">P80</span><span><strong>Enhancements to Tasks and Functions (2/3)</strong><span class="overview-description">比較 input、output、inout、ref、const ref，操作參數更新時間軸。</span></span></a></li><li><a class="overview-page" href="p81.html"><span class="nav-page">P81</span><span><strong>Enhancements to Tasks and Functions (3/3)</strong><span class="overview-description">操作 Default Arguments，再閱讀 Return Value、automatic、UVM 應用與本組抽考。</span></span></a></li></ul></section><section aria-labelledby="literals-overview" class="overview-quiz">
+<h2 class="section-heading" id="literals-overview">Literal Value and Data Types</h2>
+<ul class="overview-list">
+<li><a class="overview-page" href="p33.html"><span class="nav-page">P33</span><span><strong>Vector Fill and Unsized Literals</strong><span class="overview-description">比較 Special Literal Value 與 Unsized Literal Constants，並操作向量填值示範。</span></span></a></li>
+<li><a class="overview-page" href="p34.html"><span class="nav-page">P34</span><span><strong>Time and Array Literals</strong><span class="overview-description">閱讀 Time Literals 的延遲與時間軸，並操作 Array Literals 的重複初始化。</span></span></a></li>
+<li><a class="overview-page" href="p35.html"><span class="nav-page">P35</span><span><strong>Data Types</strong><span class="overview-description">認識 Built-in Data Types、User-Defined and Enumerated Types、Structures and Unions 三個類別。</span></span></a></li>
+<li><a class="overview-page" href="p36.html"><span class="nav-page">P36</span><span><strong>Basic Built-in Data Types</strong><span class="overview-description">從更正段落及表格比較內建型態的狀態數、預設寬度、符號與初始值。</span></span></a></li>
+<li><a class="overview-page" href="p37.html"><span class="nav-page">P37</span><span><strong>4-State Logic Data Type</strong><span class="overview-description">檢視 <code>logic</code> 的預設初始值、Assign 方式與 Single Driver 規則。</span></span></a></li>
+<li><a class="overview-page" href="p38.html"><span class="nav-page">P38</span><span><strong>2-State Data Types</strong><span class="overview-description">觀察轉成 2-State 時 X、Z 的變化，再比較 RTL 和 Testbench 的型態選擇。</span></span></a></li>
+<li><a class="overview-page" href="p39.html"><span class="nav-page">P39</span><span><strong>Static Casting</strong><span class="overview-description">比較 Type Casting、Size Casting 和 Sign Casting，並操作位元寬度轉換。</span></span></a></li>
+<li><a class="overview-page" href="p40.html"><span class="nav-page">P40</span><span><strong>Dynamic Casting</strong><span class="overview-description">比較 <code>$cast</code> 的 Task 與 Function 形式，觀察 enum 轉換成功與失敗。</span></span></a></li>
+<li><a class="overview-page" href="p41.html"><span class="nav-page">P41</span><span><strong>Arrays</strong><span class="overview-description">辨識陣列宣告中名稱左、右兩側的維度，再依索引讀取元素與位元。</span></span></a></li>
+<li><a class="overview-page" href="p42.html"><span class="nav-page">P42</span><span><strong>Packed vs. Unpacked Arrays</strong><span class="overview-description">比較 Packed Array 和 Unpacked Array 的運算規則，再操作 1K × 16-bit Memory 的單一元素。</span></span></a></li>
+<li><a class="overview-page" href="p43.html"><span class="nav-page">P43</span><span><strong>Data Types</strong><span class="overview-description">Built-in Data Types · User-Defined and Enumerated Types · Structures and Unions</span></span></a></li>
+<li><a class="overview-page" href="p44.html"><span class="nav-page">P44</span><span><strong>User-Defined Types</strong><span class="overview-description">typedef · _t Naming Convention · Arrays · Packages · parameter</span></span></a></li>
+<li><a class="overview-page" href="p45.html"><span class="nav-page">P45</span><span><strong>Enumerated Data Types</strong><span class="overview-description">enum · Anonymous Enumerated Type · Typed Enumerated Type</span></span></a></li>
+<li><a class="overview-page" href="p46.html"><span class="nav-page">P46</span><span><strong>Enum Value Assignment</strong><span class="overview-description">Automatic Values · Explicit Values · Duplicate Values · Base Type</span></span></a></li>
+<li><a class="overview-page" href="p47.html"><span class="nav-page">P47</span><span><strong>Enum Base Type and Bit Width</strong><span class="overview-description">比較 Enum 的 Base Type 與位元寬度，再閱讀 Binary Encoding 和 One-Hot Encoding 的示意圖。</span></span></a></li><li><a class="overview-page" href="p48.html"><span class="nav-page">P48</span><span><strong>Legal and Illegal Enum Declarations</strong><span class="overview-description">依序檢查位元寬度、X／Z 列舉值及自動數值分配的宣告範例。</span></span></a></li><li><a class="overview-page" href="p49.html"><span class="nav-page">P49</span><span><strong>Enum Initialization and Built-in Methods</strong><span class="overview-description">從預設初始值與 .name() 開始，操作 Enum Built-in Methods，再閱讀 Casting 與 FSM 的原始補充。</span></span></a></li><li><a class="overview-page" href="p50.html"><span class="nav-page">P50</span><span><strong>Data Types</strong><span class="overview-description">查看 Structures and Unions 的學習位置，完成 P45～P50 的 Enum 測驗並閱讀整組重點。</span></span></a></li><li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a class="overview-page" href="p51.html"><span class="nav-page">P51</span><span><strong>Structures (1/2)</strong><span class="overview-description">閱讀本組 P51～P56 的大綱，理解 Structure 的成員存取與兩種宣告方式。</span></span></a></li><li><a class="overview-page" href="p52.html"><span class="nav-page">P52</span><span><strong>Structures (2/2)</strong><span class="overview-description">閱讀 Instruction 範例，依序結合 typedef、Enum 和 Array。</span></span></a></li><li><a class="overview-page" href="p53.html"><span class="nav-page">P53</span><span><strong>Packed Structures</strong><span class="overview-description">比較 Packed 與 Unpacked Structure，操作 valid、tag、data 的位元組合。</span></span></a></li><li><a class="overview-page" href="p54.html"><span class="nav-page">P54</span><span><strong>Unions</strong><span class="overview-description">比較 Struct 與 Union 的儲存方式，操作兩個成員的寫入結果。</span></span></a></li><li><a class="overview-page" href="p55.html"><span class="nav-page">P55</span><span><strong>Packed Unions</strong><span class="overview-description">操作 Packed Union 的三種表示方式，再閱讀原始 RTL 應用及 Array、Struct、Union 比較。</span></span></a></li><li><a class="overview-page" href="p56.html"><span class="nav-page">P56</span><span><strong>Agenda</strong><span class="overview-description">完成本組 Structures and Unions 測驗，閱讀學習優先程度並銜接 Procedural Statements。</span></span></a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</section>
+<section aria-labelledby="quiz-overview" class="overview-quiz">
+<h2 class="section-heading" id="quiz-overview">Quiz</h2>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</section>
+</main>
+</div>
+</body>
+</html>

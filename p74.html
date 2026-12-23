@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P74 · always_comb (1/2) · Procedural Statements and Blocks</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a aria-current="page" href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Procedural Statements and Blocks · P73–P78 · P74</p>
+<h1>always_comb (1/2)</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>閱讀 always_comb 的組合邏輯範例與賦值方式。</p>
+</section>
+<article aria-label="Assistant" class="assistant source-lesson"><span class="message-label">Assistant</span><h2 style=";font-weight:600"><strong>P74 — always_comb (1/2)</strong></h2><p><code>always_comb</code> 主要用於描述 Combinational Logic（組合邏輯）。</p><h3 style=";font-weight:600"><strong>1. 講義中的 AND Gate 範例</strong></h3><p>Verilog：</p><div class="code-block"><div class="code-toolbar"><span>verilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">always @</span><span>(</span><span class="hljs-variable">b </span><span class="hljs-keyword">or </span><span class="hljs-variable">c</span><span>)
+
+    </span><span class="hljs-variable">a </span><span class="hljs-keyword">= </span><span class="hljs-variable">b </span><span class="hljs-keyword">&amp; </span><span class="hljs-variable">c</span><span>;</span></code></pre></div><p>Verilog 2001 也可以寫成：</p><div class="code-block"><div class="code-toolbar"><span>verilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">always @</span><span>(</span><span class="hljs-keyword">*</span><span>)
+
+    </span><span class="hljs-variable">a </span><span class="hljs-keyword">= </span><span class="hljs-variable">b </span><span class="hljs-keyword">&amp; </span><span class="hljs-variable">c</span><span>;</span></code></pre></div><p>SystemVerilog：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-keyword">always_comb</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-variable">b </span><span class="hljs-operator">&amp; </span><span class="hljs-variable">c</span>;</span></span></code></pre></div><p>三種寫法的設計目標都是相同的 AND Gate。</p><div class="source-box" style="border: 1px solid var(--color-border); border-radius: var(--dil-radius-lg); --w-box-gutter-block-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-block-start: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-start: calc(var(--spacing, 0.25rem) * 3); padding-block: calc(var(--spacing, 0.25rem) * 3); padding-inline: calc(var(--spacing, 0.25rem) * 3);;display:flex;flex-direction:column"><img alt="" class="source-diagram" decoding="async" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20320%20125%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M40%2035%20H115%20M40%2085%20H115%20M215%2060%20H280%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M115%2010%20H165%20A50%2050%200%200%201%20165%20110%20H115%20Z%22%20fill%3D%22%233b82f615%22%20stroke%3D%22%233b82f6%22%20stroke-width%3D%221.8%22%2F%3E%3Cg%20font-size%3D%2216%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%2220%22%20y%3D%2240%22%3Eb%3C%2Ftext%3E%3Ctext%20x%3D%2220%22%20y%3D%2290%22%3Ec%3C%2Ftext%3E%3Ctext%20x%3D%22290%22%20y%3D%2265%22%3Ea%3C%2Ftext%3E%3Ctext%20x%3D%22156%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%3EAND%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" style="aspect-ratio: auto 320 / 125; color: var(--color-text-prose); width: 100%;"/><span class="source-caption">a = b &amp; c，不需要 Clock，也不需要儲存資料。</span></div><h3 style=";font-weight:600"><strong>2. Sensitivity List（敏感度列表）</strong></h3><p>原本的 Verilog：</p><div class="code-block"><div class="code-toolbar"><span>verilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">always @</span><span>(</span><span class="hljs-variable">b </span><span class="hljs-keyword">or </span><span class="hljs-variable">c</span><span>)</span></code></pre></div><p>代表當 b 或 c 改變時，執行下面的程序。</p><p>假設不小心寫成：</p><div class="code-block"><div class="code-toolbar"><span>verilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">always @</span><span>(</span><span class="hljs-variable">b</span><span>)
+
+    </span><span class="hljs-variable">a </span><span class="hljs-keyword">= </span><span class="hljs-variable">b </span><span class="hljs-keyword">&amp; </span><span class="hljs-variable">c</span><span>;</span></code></pre></div><p>當只有 c 改變時，RTL 模擬不會重新計算 a，但綜合後的 AND Gate 仍然會對 c 的變化產生反應。</p><p>這可能造成 Simulation / Synthesis Mismatch。</p><p>使用：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-keyword">always_comb</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-variable">b </span><span class="hljs-operator">&amp; </span><span class="hljs-variable">c</span>;</span></span></code></pre></div><p>工具會自動推導需要監控的訊號，不需要自己撰寫 Sensitivity List。</p><p>但如果只是簡單的一行組合邏輯，也可以直接寫：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-keyword">assign </span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-variable">b </span><span class="hljs-operator">&amp; </span><span class="hljs-variable">c</span>;</span></span></code></pre></div><p>這也是非常常見且簡潔的 RTL Coding Style。</p><div class="source-divider" style="--divider-color: var(--color-border); --divider-size: 1px;"></div></article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>always_comb 表達組合邏輯，應在所有路徑對輸出完整賦值。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p73.html" rel="prev">← P73 · Procedural Blocks</a><a href="p75.html" rel="next">P75 · always_comb (2/2) →</a></nav>
+</main>
+</div>
+</body>
+</html>

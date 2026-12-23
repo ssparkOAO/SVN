@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P36 · Basic Built-in Data Types · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a aria-current="page" href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P36</p>
+<h1>Basic Built-in Data Types</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>從更正段落及表格比較內建型態的狀態數、預設寬度、符號與初始值。</p>
+</section>
+<p class="source-question"><a href="p35.html#lesson-38">Original question · P35</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-36"><strong>2. P36：Basic Built-in Data Types</strong></h2>
+<p>這頁將內建的整數類資料型態分成 4-State 和 2-State。</p>
+<h3><strong>什麼是 4-State 和 2-State？</strong></h3>
+<div class="lesson-grid"><div><div class="lesson-box"><p><span><strong>4-State</strong></span></p><div class="lesson-grid lesson-state-grid"><div><div class="lesson-box"><strong class="lesson-stat"><strong>0</strong></strong><span>低電位</span></div></div><div><div class="lesson-box"><strong class="lesson-stat"><strong>1</strong></strong><span>高電位</span></div></div><div><div class="lesson-box"><strong class="lesson-stat"><strong>X</strong></strong><span>未知</span></div></div><div><div class="lesson-box"><strong class="lesson-stat"><strong>Z</strong></strong><span>高阻抗</span></div></div></div><span>logic、reg、integer、int 等</span></div></div><div><div class="lesson-box"><p><span><strong>2-State</strong></span></p><div class="lesson-grid"><div><div class="lesson-box"><strong class="lesson-stat"><strong>0</strong></strong><span>低電位</span></div></div><div><div class="lesson-box"><strong class="lesson-stat"><strong>1</strong></strong><span>高電位</span></div></div></div><span>bit 等</span></div></div></div>
+<p>4-State 可以描述數位電路模擬中的未知狀態與高阻抗狀態；2-State 則只能表示 0 和 1。</p>
+<h3><strong>內建資料型態整理</strong></h3>
+<p>這裡要特別注意：<span><strong>P36 講義有一處分類錯誤。</strong></span> <code>shortint</code>、<code>int</code>、<code>longint</code>、<code>byte</code> 在標準 SystemVerilog 中都是 2-State 嗎？不是，正確分類是 2-State 的 <code>bit</code>、<code>byte</code>、<code>shortint</code>、<code>int</code>、<code>longint</code> 中，實際上只有 <code>bit</code> 是 2-State，其他四種均為 2-State 的說法並不正確。</p>
+<p class="source-correction"><span><strong>更正：經查閱 IEEE SystemVerilog 標準 Table 6-8，講義 P36 的分類是正確的。</strong></span> <code>byte</code>、<code>shortint</code>、<code>int</code>、<code>longint</code> 和 <code>bit</code> 都是 2-State 型態。請以以下表格為準。<span><span class="source-badge">Studylib+1</span></span></p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>資料型態</p></th><th scope="col"><p>States</p></th><th scope="col"><p>預設寬度</p></th><th scope="col"><p>預設符號</p></th><th scope="col"><p>初始值</p></th></tr><tr><td><p><code>logic</code></p></td><td><p>4</p></td><td><p>1 bit</p></td><td><p>Unsigned</p></td><td><p>X</p></td></tr><tr><td><p><code>reg</code></p></td><td><p>4</p></td><td><p>1 bit</p></td><td><p>Unsigned</p></td><td><p>X</p></td></tr><tr><td><p><code>integer</code></p></td><td><p>4</p></td><td><p>32 bits</p></td><td><p>Signed</p></td><td><p>X</p></td></tr><tr><td><p><code>bit</code></p></td><td><p>2</p></td><td><p>1 bit</p></td><td><p>Unsigned</p></td><td><p>0</p></td></tr><tr><td><p><code>byte</code></p></td><td><p>2</p></td><td><p>8 bits</p></td><td><p>Signed</p></td><td><p>0</p></td></tr><tr><td><p><code>shortint</code></p></td><td><p>2</p></td><td><p>16 bits</p></td><td><p>Signed</p></td><td><p>0</p></td></tr><tr><td><p><code>int</code></p></td><td><p>2</p></td><td><p>32 bits</p></td><td><p>Signed</p></td><td><p>0</p></td></tr><tr><td><p><code>longint</code></p></td><td><p>2</p></td><td><p>64 bits</p></td><td><p>Signed</p></td><td><p>0</p></td></tr></tbody></table></div>
+<h3><strong>特別注意 Signed 和 Unsigned</strong></h3>
+<p>例如：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">byte </span><span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b</span>;</span></span></code></pre>
+</div>
+<p>雖然兩者都是 8-bit，但預設的數值解讀方式不同。</p>
+<div class="lesson-box"><span>假設兩個變數的內容都是 11111111</span><div class="lesson-box"><div class="lesson-row"><p><span><strong>byte a</strong></span></p><span>Signed</span></div><div class="literal-cells static-bits"><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span></div><div class="lesson-row"><span>十進位數值</span><strong class="lesson-stat"><strong>-1</strong></strong></div></div><div class="lesson-box"><div class="lesson-row"><p><span><strong>logic [7:0] b</strong></span></p><span>Unsigned</span></div><div class="literal-cells static-bits"><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span></div><div class="lesson-row"><span>十進位數值</span><strong class="lesson-stat"><strong>255</strong></strong></div></div></div>
+<p>當然，也可以自行指定：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">byte unsigned </span><span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">logic signed </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b</span>;</span>
+<span><span class="hljs-type">int unsigned </span><span class="hljs-variable">c</span>;</span></span></code></pre>
+</div>
+<p class="quiz-link"><a href="quiz.html#quiz-38">Quiz · P35–38 · Data Types</a></p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>Bit Width、Signedness、State 和初始值要分開判讀。P36 的 2-State 分類以原文更正後的表格為準。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p35.html" rel="prev">← P35 · Data Types</a><a href="p37.html" rel="next">P37 · 4-State Logic Data Type →</a></nav>
+</main>
+</div>
+</body>
+</html>

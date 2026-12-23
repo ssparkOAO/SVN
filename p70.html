@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P70 · Unique / Priority (4/5) · Procedural Statements and Blocks</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a aria-current="page" href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Procedural Statements and Blocks · P67–P72 · P70</p>
+<h1>Unique / Priority (4/5)</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>比較 unique if 與 case，閱讀 RTL Coding Style。</p>
+</section>
+<article aria-label="Assistant" class="assistant source-lesson"><span class="message-label">Assistant</span><h2 style=";font-weight:600"><strong>P70 — Unique / Priority (4/5)</strong></h2><h3 style=";font-weight:600"><strong>unique if...else</strong></h3><p>這頁很重要，因為它涉及 <span><strong>Latch 的產生，以及 Simulation 和 Synthesis 的差異</strong></span>。</p><h4 style=";font-weight:600"><strong>1. 一般的 if...else</strong></h4><p>講義上半部：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">2</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">sel</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">always_comb begin</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-keyword">if      </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b001</span>) <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b010</span>) <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">b</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b100</span>) <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">c</span>;</span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre></div><p>這是類似 One-hot Selection 的寫法。</p><p>但是 3-bit 的 sel 有八種可能，這裡只考慮三種。</p><p>當 sel 為 <code>000</code> 時，mux_out 要等於什麼？</p><p>因為程式沒有指定，所以必須保持上一個數值。</p><div class="source-box" style="border: 1px solid var(--color-border); border-radius: var(--dil-radius-lg); --w-box-gutter-block-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-block-start: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-start: calc(var(--spacing, 0.25rem) * 3); padding-block: calc(var(--spacing, 0.25rem) * 3); padding-inline: calc(var(--spacing, 0.25rem) * 3); gap: calc(var(--spacing, 0.25rem) * 2);;display:flex;flex-direction:column"><img alt="" class="source-diagram" decoding="async" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20320%20140%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2213%22%20y%3D%2227%22%20fill%3D%22currentColor%22%20font-size%3D%2213%22%3Ea%3C%2Ftext%3E%3Cpath%20d%3D%22M30%2023%20H85%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%2213%22%20y%3D%2258%22%20fill%3D%22currentColor%22%20font-size%3D%2213%22%3Eb%3C%2Ftext%3E%3Cpath%20d%3D%22M30%2054%20H85%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%2213%22%20y%3D%2289%22%20fill%3D%22currentColor%22%20font-size%3D%2213%22%3Ec%3C%2Ftext%3E%3Cpath%20d%3D%22M30%2085%20H85%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M85%2010%20L150%2040%20V88%20L85%20115%20Z%22%20fill%3D%22%2364748b0d%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.4%22%2F%3E%3Ctext%20x%3D%22113%22%20y%3D%2265%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EMUX%3C%2Ftext%3E%3Cpath%20d%3D%22M150%2064%20H185%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.4%22%2F%3E%3Crect%20x%3D%22185%22%20y%3D%2241%22%20width%3D%2270%22%20height%3D%2246%22%20rx%3D%224%22%20fill%3D%22%23d9770618%22%20stroke%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%22220%22%20y%3D%2259%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3ELatch%3C%2Ftext%3E%3Ctext%20x%3D%22220%22%20y%3D%2276%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22%23d97706%22%3EHold%3C%2Ftext%3E%3Cpath%20d%3D%22M255%2064%20H310%20M220%2087%20V116%20H117%20V103%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%22315%22%20y%3D%2254%22%20font-size%3D%2210%22%20text-anchor%3D%22end%22%20fill%3D%22currentColor%22%3Emux_out%3C%2Ftext%3E%3Ctext%20x%3D%22220%22%20y%3D%22133%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%3E%E6%9C%89%E6%95%88%E9%81%B8%E6%93%87%E6%A2%9D%E4%BB%B6%3C%2Ftext%3E%3C%2Fsvg%3E" style="aspect-ratio: auto 320 / 140; color: var(--color-text-prose); width: 100%;"/><span class="source-caption">未涵蓋所有輸入情況，硬體需要具備保持資料的能力。示意圖不代表唯一可能的綜合結構。</span></div><p>講義標記：</p><ul style="--d-list-row-gap: calc(var(--spacing, 0.25rem) * 0); gap: calc(var(--spacing, 0.25rem) * 0);"><li><div><div><p>Simulation：Latch 行為。</p></div></div></li><li><div><div><p>Synthesis：可能推導出 Latch。</p></div></div></li></ul><p>即使使用 <code>always_comb</code>，也不代表工具一定只會產生組合電路。</p><h4 style=";font-weight:600"><strong>2. 加上 unique if</strong></h4><p>講義下半部：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">2</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">sel</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">always_comb begin</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-keyword">unique if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b001</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b010</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">b</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b100</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">c</span>;</span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre></div><p>這相當於告訴工具：</p><blockquote><p>我保證 sel 的合法狀態只有 001、010、100，而且這些條件彼此互斥。</p></blockquote><p>因此綜合工具可能將其他未定義的情況視為 Don't Care，進而最佳化成純組合邏輯。</p><p>但是在 Simulation 中，當 sel 為 <code>000</code>，依然沒有執行任何賦值，所以 mux_out 會保持原本的數值，同時產生 Warning。</p><h3 style=";font-weight:600"><strong>3. 兩者比較</strong></h3><div class="table-scroll"><table style="table-layout: auto;"><tbody><tr><th scope="col"><p>行為</p></th><th scope="col"><p>一般 if</p></th><th scope="col"><p>unique if</p></th></tr><tr><td><p>合法的 sel</p></td><td><p>正常輸出</p></td><td><p>正常輸出</p></td></tr><tr><td><p>不合法的 sel</p></td><td><p>保持舊值</p></td><td><p>保持舊值並警告</p></td></tr><tr><td><p>Synthesis</p></td><td><p>可能產生 Latch</p></td><td><p>可能最佳化為組合邏輯</p></td></tr><tr><td><p>模擬與硬體不一致的風險</p></td><td><p>較低</p></td><td><p>違反設計假設時存在</p></td></tr></tbody></table></div><p>例如 a = 10、b = 20、c = 30：</p><div class="table-scroll"><table style="table-layout: auto;"><tbody><tr><th scope="col"><p>時間</p></th><th scope="col"><p>sel</p></th><th scope="col" style=";align-items:flex-end"><p>Simulation 的 mux_out</p></th></tr><tr><td><p>T0</p></td><td><p>001</p></td><td style=";align-items:flex-end"><p>10</p></td></tr><tr><td><p>T1</p></td><td><p>010</p></td><td style=";align-items:flex-end"><p>20</p></td></tr><tr><td><p>T2</p></td><td><p>000</p></td><td style=";align-items:flex-end"><p>20（保持）</p></td></tr><tr><td><p>T3</p></td><td><p>100</p></td><td style=";align-items:flex-end"><p>30</p></td></tr></tbody></table></div><p>在 T2，<code>unique if</code> 會額外產生警告，但綜合後的硬體不保證也會保持 20。</p><h3 style=";font-weight:600"><strong>4. 實際 RTL Coding Style 建議</strong></h3><p>我不建議單純使用 <code>unique</code> 來消除 Latch，而是明確定義輸出。</p><p>例如：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-keyword">always_comb begin</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-keyword">unique if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b001</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b010</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">b</span>;</span>
+<span> <span class="hljs-keyword">else if </span>(<span class="hljs-variable">sel </span><span class="hljs-operator">== </span><span class="hljs-number">3'b100</span>)</span>
+<span> <span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-variable">c</span>;</span>
+<span> <span class="hljs-keyword">else</span></span>
+<span><span class="hljs-keyword"> </span><span class="hljs-variable">mux_out </span><span class="hljs-operator">= </span><span class="hljs-number">'0</span>;</span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre></div><p>這樣每種情況都有明確輸出，不需要保持舊資料。</p><p>如果仍然希望檢查 sel 是否為合法的 One-hot 訊號，可以另外使用 Assertion：</p><div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code class="whitespace-pre! block text-size-code ybJ8Tl3I min-w-max"><span><span><span class="hljs-keyword">assert </span><span class="hljs-keyword">property </span>(<span class="hljs-operator">@</span>(<span class="hljs-keyword">posedge </span><span class="hljs-variable">clk</span>) <span class="hljs-title">$onehot</span>(<span class="hljs-variable">sel</span>));</span></span></code></pre></div><p>這是後面 SVA 章節會學習的內容。</p><p><span><strong>unique 是用來表達設計意圖，而不是用來修補不完整的組合邏輯。</strong></span></p><div class="source-divider" style="--divider-color: var(--color-border); --divider-size: 1px;"></div></article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>unique if 適合表達互斥條件；完整賦值仍是組合邏輯的重要要求。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p69.html" rel="prev">← P69 · Unique / Priority (3/5)</a><a href="p71.html" rel="next">P71 · Unique / Priority (5/5) →</a></nav>
+</main>
+</div>
+</body>
+</html>

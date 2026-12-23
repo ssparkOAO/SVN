@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P37 · 4-State Logic Data Type · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a aria-current="page" href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P37</p>
+<h1>4-State Logic Data Type</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>檢視 <code>logic</code> 的預設初始值、Assign 方式與 Single Driver 規則。</p>
+</section>
+<p class="source-question"><a href="p35.html#lesson-38">Original question · P35</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-37"><strong>3. P37：4-State logic Data Type</strong></h2>
+<p>這一頁很重要，主要介紹 <code>logic</code> 的三個特性。</p>
+<h3><strong>特性一：預設初始值為 X</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>;</span></span></code></pre>
+</div>
+<p>如果沒有初始化，也沒有其他訊號驅動，模擬時的初始值就是：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>plaintext</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="plaintext code" tabindex="0"><code><span>xxxxxxxx</span></code></pre>
+</div>
+<p>若有初始化：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-number">'0</span>;</span></span></code></pre>
+</div>
+<p>則模擬初始值為：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>plaintext</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="plaintext code" tabindex="0"><code><span>00000000</span></code></pre>
+</div>
+<p>但要注意，模擬初始值與實際硬體的上電行為不一定相同，RTL 設計仍應考慮 Reset 機制。</p>
+<h3><strong>特性二：logic 可以用於不同的 Assignment</strong></h3>
+<p>在傳統 Verilog 中，你通常需要根據驅動方式選擇 <code>wire</code> 或 <code>reg</code>。</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>verilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="verilog code" tabindex="0"><code><span class="hljs-variable">wire a</span><span>;
+</span><span class="hljs-variable">reg  b</span><span>;
+
+</span><span class="hljs-keyword">assign </span><span class="hljs-variable">a </span><span class="hljs-keyword">= </span><span class="hljs-variable">x </span><span class="hljs-keyword">&amp; </span><span class="hljs-variable">y</span><span>;
+
+</span><span class="hljs-keyword">always @</span><span>(</span><span class="hljs-keyword">posedge </span><span class="hljs-variable">clk</span><span>)
+    </span><span class="hljs-variable">b </span><span class="hljs-keyword">&lt;= </span><span class="hljs-variable">a</span><span>;</span></code></pre>
+</div>
+<p>SystemVerilog 則可以寫成：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span><span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">logic </span><span class="hljs-variable">b</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">assign </span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-variable">x </span><span class="hljs-operator">&amp; </span><span class="hljs-variable">y</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">always_ff </span><span class="hljs-operator">@</span>(<span class="hljs-keyword">posedge </span><span class="hljs-variable">clk</span>)</span>
+<span>    <span class="hljs-variable">b </span><span class="hljs-operator">&lt;= </span><span class="hljs-variable">a</span>;</span></span></code></pre>
+</div>
+<p>不需要因為 Assignment 方式不同而使用不同的 variable 宣告型態。</p>
+<figure class="diagram"><img alt="Verilog · SystemVerilog · assign · assign · always · always_ff · wire · logic · reg · logic" height="357" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20200%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2285%22%20y%3D%2219%22%20font-weight%3D%22bold%22%3EVerilog%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%2219%22%20font-weight%3D%22bold%22%3ESystemVerilog%3C%2Ftext%3E%3Crect%20x%3D%2215%22%20y%3D%2235%22%20width%3D%22140%22%20height%3D%2230%22%20rx%3D%225%22%20stroke%3D%22%23888888%22%20fill%3D%22%2364748b0c%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%2254%22%3Eassign%3C%2Ftext%3E%3Crect%20x%3D%22185%22%20y%3D%2235%22%20width%3D%22140%22%20height%3D%2230%22%20rx%3D%225%22%20stroke%3D%22%23888888%22%20fill%3D%22%2364748b0c%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%2254%22%3Eassign%3C%2Ftext%3E%3Crect%20x%3D%2215%22%20y%3D%22115%22%20width%3D%22140%22%20height%3D%2230%22%20rx%3D%225%22%20stroke%3D%22%23888888%22%20fill%3D%22%2364748b0c%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22134%22%3Ealways%3C%2Ftext%3E%3Crect%20x%3D%22185%22%20y%3D%22115%22%20width%3D%22140%22%20height%3D%2230%22%20rx%3D%225%22%20stroke%3D%22%23888888%22%20fill%3D%22%2364748b0c%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22134%22%3Ealways_ff%3C%2Ftext%3E%3Crect%20x%3D%2240%22%20y%3D%2278%22%20width%3D%2290%22%20height%3D%2230%22%20rx%3D%225%22%20fill%3D%22%230d948815%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%2298%22%20font-weight%3D%22bold%22%3Ewire%3C%2Ftext%3E%3Crect%20x%3D%22210%22%20y%3D%2278%22%20width%3D%2290%22%20height%3D%2230%22%20rx%3D%225%22%20fill%3D%22%230d948815%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%2298%22%20font-weight%3D%22bold%22%3Elogic%3C%2Ftext%3E%3Crect%20x%3D%2240%22%20y%3D%22158%22%20width%3D%2290%22%20height%3D%2230%22%20rx%3D%225%22%20fill%3D%22%230d948815%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22178%22%20font-weight%3D%22bold%22%3Ereg%3C%2Ftext%3E%3Crect%20x%3D%22210%22%20y%3D%22158%22%20width%3D%2290%22%20height%3D%2230%22%20rx%3D%225%22%20fill%3D%22%230d948815%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22178%22%20font-weight%3D%22bold%22%3Elogic%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23888888%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M85%2065%20V78%20m-4%20-5%20l4%205%20l4%20-5%22%2F%3E%3Cpath%20d%3D%22M85%20145%20V158%20m-4%20-5%20l4%205%20l4%20-5%22%2F%3E%3Cpath%20d%3D%22M255%2065%20V78%20m-4%20-5%20l4%205%20l4%20-5%22%2F%3E%3Cpath%20d%3D%22M255%20145%20V158%20m-4%20-5%20l4%205%20l4%20-5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="606"/></figure>
+<h3><strong>特性三：Single Driver Only</strong></h3>
+<p>這是講義特別強調的地方。</p>
+<p>例如以下寫法是不正確的：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span><span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">assign </span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-keyword">assign </span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-variable">b</span>;</span></span></code></pre>
+</div>
+<p>因為同一個 <code>logic</code> variable 被兩個 Continuous Assignment 同時驅動。</p>
+<p>如果確實需要多個驅動源與訊號解析機制，應使用適當的 net type，例如 <code>wire</code>。</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">wire logic </span><span class="hljs-variable">data</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">assign </span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-variable">en_a </span><span class="hljs-operator">? </span><span class="hljs-variable">a </span>: <span class="hljs-number">1'bz</span>;</span>
+<span><span class="hljs-keyword">assign </span><span class="hljs-variable">data </span><span class="hljs-operator">= </span><span class="hljs-variable">en_b </span><span class="hljs-operator">? </span><span class="hljs-variable">b </span>: <span class="hljs-number">1'bz</span>;</span></span></code></pre>
+</div>
+<p>這裡要建立一個重要觀念：</p>
+<p><span><code>wire</code><strong> 是 Net Type，而 </strong><code>logic</code><strong> 是 Data Type，兩者並不是完全互斥的。</strong></span></p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>宣告</p></th><th scope="col"><p>意義</p></th></tr><tr><td><p><code>wire a;</code></p></td><td><p>4-State Net</p></td></tr><tr><td><p><code>reg a;</code></p></td><td><p>4-State Variable</p></td></tr><tr><td><p><code>logic a;</code></p></td><td><p>4-State Variable</p></td></tr><tr><td><p><code>wire logic a;</code></p></td><td><p>4-State Net</p></td></tr><tr><td><p><code>bit a;</code></p></td><td><p>2-State Variable</p></td></tr></tbody></table></div>
+<p>以上是一般模組內部訊號的宣告規則，Port 宣告另外有預設的 net/variable 規則。</p>
+<h3><strong>講義 P37 的完整範例</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">logic_data_type</span>(</span>
+<span>    <span class="hljs-keyword">input </span><span class="hljs-type">logic </span><span class="hljs-variable">rst_h</span></span>
+<span>);</span>
+<span></span>
+<span>    <span class="hljs-keyword">parameter </span><span class="hljs-literal">CYCLE </span><span class="hljs-operator">= </span><span class="hljs-number">20</span>;</span>
+<span></span>
+<span>    <span class="hljs-type">logic </span><span class="hljs-variable">q</span>, <span class="hljs-variable">q_l</span>, <span class="hljs-variable">d</span>, <span class="hljs-variable">clk</span>, <span class="hljs-variable">rst_l</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">initial begin</span></span>
+<span><span class="hljs-keyword">        </span><span class="hljs-variable">clk </span><span class="hljs-operator">= </span><span class="hljs-number">0</span>;</span>
+<span>        <span class="hljs-keyword">forever </span><span class="hljs-operator">#</span>(<span class="hljs-literal">CYCLE</span><span class="hljs-operator">/</span><span class="hljs-number">2</span>) <span class="hljs-variable">clk </span><span class="hljs-operator">= ~</span><span class="hljs-variable">clk</span>;</span>
+<span>    <span class="hljs-keyword">end</span></span>
+<span></span>
+<span><span class="hljs-keyword">    assign </span><span class="hljs-variable">rst_l </span><span class="hljs-operator">= ~</span><span class="hljs-variable">rst_h</span>;</span>
+<span></span>
+<span>    <span class="hljs-keyword">not </span><span class="hljs-title">n1</span>(<span class="hljs-variable">q_l</span>, <span class="hljs-variable">q</span>);</span>
+<span></span>
+<span>    <span class="hljs-type">my_dff </span><span class="hljs-title">d1</span>(<span class="hljs-variable">q</span>, <span class="hljs-variable">d</span>, <span class="hljs-variable">clk</span>, <span class="hljs-variable">rst_l</span>);</span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p>這段程式碼主要是要展示 <code>logic</code> 可以透過四種不同的方式驅動。</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>訊號</p></th><th scope="col"><p>驅動來源</p></th><th scope="col"><p>驅動方式</p></th></tr><tr><td><p><code>clk</code></p></td><td><p><code>initial</code></p></td><td><p>Procedural Assignment</p></td></tr><tr><td><p><code>rst_l</code></p></td><td><p><code>assign</code></p></td><td><p>Continuous Assignment</p></td></tr><tr><td><p><code>q_l</code></p></td><td><p><code>not</code></p></td><td><p>Gate Primitive</p></td></tr><tr><td><p><code>q</code></p></td><td><p><code>my_dff</code></p></td><td><p>Module Output</p></td></tr><tr><td><p><code>d</code></p></td><td><p>無</p></td><td><p>尚未驅動</p></td></tr></tbody></table></div>
+<figure class="diagram"><img alt="initial / forever · Clock Generator · assign · ~rst_h · logic d · Undriven (X) · my_dff · d1 · clk · rst_l · d · q · clk · q · not · q_l" height="383" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20215%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3Cmarker%20id%3D%22logicArrow%22%20markerWidth%3D%226%22%20markerHeight%3D%226%22%20refX%3D%225%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%200%20L6%203%20L0%206Z%22%20fill%3D%22%23888888%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22%2364748b%22%20fill%3D%22%2364748b10%22%3E%3Crect%20x%3D%2212%22%20y%3D%2220%22%20width%3D%22112%22%20height%3D%2238%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2288%22%20width%3D%22112%22%20height%3D%2238%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%22155%22%20width%3D%22112%22%20height%3D%2238%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%22175%22%20y%3D%2275%22%20width%3D%2265%22%20height%3D%22115%22%20rx%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22currentColor%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2268%22%20y%3D%2236%22%3Einitial%20%2F%20forever%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%2249%22%3EClock%20Generator%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22104%22%3Eassign%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22117%22%3E~rst_h%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22171%22%3Elogic%20d%3C%2Ftext%3E%3Ctext%20x%3D%2268%22%20y%3D%22184%22%3EUndriven%20(X)%3C%2Ftext%3E%3Ctext%20x%3D%22207%22%20y%3D%22128%22%20font-weight%3D%22bold%22%3Emy_dff%3C%2Ftext%3E%3Ctext%20x%3D%22207%22%20y%3D%22145%22%3Ed1%3C%2Ftext%3E%3Ctext%20x%3D%22187%22%20y%3D%2287%22%3Eclk%3C%2Ftext%3E%3Ctext%20x%3D%22189%22%20y%3D%22116%22%3Erst_l%3C%2Ftext%3E%3Ctext%20x%3D%22184%22%20y%3D%22175%22%3Ed%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22101%22%3Eq%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23888888%22%20stroke-width%3D%221.5%22%20marker-end%3D%22url(%23logicArrow)%22%3E%3Cpath%20d%3D%22M124%2039%20H151%20V95%20H175%22%2F%3E%3Cpath%20d%3D%22M124%20108%20H175%22%2F%3E%3Cpath%20d%3D%22M124%20174%20H175%22%2F%3E%3Cpath%20d%3D%22M240%20108%20H265%22%2F%3E%3Cpath%20d%3D%22M291%20108%20H330%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M265%2095%20L265%20121%20L285%20108%20Z%22%20stroke%3D%22%230d9488%22%20fill%3D%22%230d948820%22%2F%3E%3Ccircle%20cx%3D%22288%22%20cy%3D%22108%22%20r%3D%223%22%20stroke%3D%22%230d9488%22%20fill%3D%22none%22%2F%3E%3Cg%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%22139%22%20y%3D%2232%22%3Eclk%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22100%22%3Eq%3C%2Ftext%3E%3Ctext%20x%3D%22275%22%20y%3D%2286%22%3Enot%3C%2Ftext%3E%3Ctext%20x%3D%22305%22%20y%3D%2299%22%3Eq_l%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="606"/><figcaption>講義的訊號驅動關係示意圖，my_dff 內部實作未提供。</figcaption></figure>
+<p>這個範例不是要教你如何設計 DFF，而是要證明不同驅動方式都能使用 <code>logic</code>，前提是符合各自的驅動規則。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-38">Quiz · P35–38 · Data Types</a></p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p><code>logic</code> 是 Data Type，<code>wire</code> 是 Net Type。判讀宣告時，也要檢查訊號的驅動方式。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p36.html" rel="prev">← P36 · Basic Built-in Data Types</a><a href="p38.html" rel="next">P38 · 2-State Data Types →</a></nav>
+</main>
+</div>
+</body>
+</html>

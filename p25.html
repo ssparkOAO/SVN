@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P25 · Nested Module Declarations · Design Hierarchy</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a aria-current="page" href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Design Hierarchy · P25</p>
+<h1>Nested Module Declarations</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>比較獨立與巢狀宣告的作用域。</p>
+</section>
+<span id="lesson"></span><article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<p>這兩頁都在介紹 <span><strong>SystemVerilog 相較於傳統 Verilog，在 Module 宣告方式上的改進</strong></span>，屬於 Design Hierarchy 的基礎內容。</p>
+<p>主要分成兩個觀念：</p>
+<ul><li><p>P25：Nested Module Declarations（巢狀模組宣告）</p></li><li><p>P26：Enhanced Port Declarations（改良的埠宣告方式）</p></li></ul>
+<h2 id="page-25"><strong>1. P25：Nested Module Declarations</strong></h2>
+<p>SystemVerilog 允許在一個 <code>module</code> 裡面宣告另一個 <code>module</code>。</p>
+<h3><strong>傳統 Verilog 寫法</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>verilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="verilog code" tabindex="0"><code><span class="hljs-keyword">module </span><span class="hljs-type">m1</span><span>();
+    </span><span class="hljs-comment">// Circuit 1</span><span>
+</span><span class="hljs-keyword">endmodule</span><span>
+
+</span><span class="hljs-keyword">module </span><span class="hljs-type">m2</span><span>();
+    </span><span class="hljs-comment">// Circuit 2</span><span>
+</span><span class="hljs-keyword">endmodule</span><span>
+
+</span><span class="hljs-keyword">module </span><span class="hljs-type">m3</span><span>();
+    </span><span class="hljs-type">m1</span> <span class="hljs-title">i1</span><span>();
+    </span><span class="hljs-type">m2</span> <span class="hljs-title">i4</span><span>();
+</span><span class="hljs-keyword">endmodule</span></code></pre>
+</div>
+<p>三個 Module 都是獨立宣告的，因此其他模組也可以例化 <code>m1</code> 和 <code>m2</code>。</p>
+<h3><strong>SystemVerilog 巢狀寫法</strong></h3>
+<p>講義中的範例簡化後如下：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">m2</span>();</span>
+<span>    <span class="hljs-comment">// Circuit 2</span></span>
+<span><span class="hljs-keyword">endmodule</span></span>
+<span></span>
+<span><span class="hljs-keyword">module </span><span class="hljs-type">m3</span>();</span>
+<span></span>
+<span>    <span class="hljs-type">m1 </span><span class="hljs-title">i1</span>();</span>
+<span>    <span class="hljs-type">m2 </span><span class="hljs-title">i4</span>();</span>
+<span></span>
+<span>    <span class="hljs-keyword">module </span><span class="hljs-type">m1</span>();</span>
+<span>        <span class="hljs-comment">// Circuit 1</span></span>
+<span><span class="hljs-comment">    </span><span class="hljs-keyword">endmodule</span></span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<p>注意 <code>m1</code> 是直接宣告在 <code>m3</code> 裡面的。</p>
+<figure class="diagram"><img alt="傳統 Module 宣告 · Nested Module 宣告 · module m1 · module m2 · module m3 · module m2 · module m3 · module m1 · 各自獨立宣告 · m1 為區域模組" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20210%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2217%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%E5%82%B3%E7%B5%B1%20Module%20%E5%AE%A3%E5%91%8A%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%2217%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3ENested%20Module%20%E5%AE%A3%E5%91%8A%3C%2Ftext%3E%3Crect%20x%3D%2220%22%20y%3D%2235%22%20width%3D%22120%22%20height%3D%2237%22%20rx%3D%225%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%2258%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m1%3C%2Ftext%3E%3Crect%20x%3D%2220%22%20y%3D%2285%22%20width%3D%22120%22%20height%3D%2237%22%20rx%3D%225%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%22108%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m2%3C%2Ftext%3E%3Crect%20x%3D%2220%22%20y%3D%22135%22%20width%3D%22120%22%20height%3D%2237%22%20rx%3D%225%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%2280%22%20y%3D%22158%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m3%3C%2Ftext%3E%3Crect%20x%3D%22190%22%20y%3D%2235%22%20width%3D%22130%22%20height%3D%2237%22%20rx%3D%225%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%2258%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m2%3C%2Ftext%3E%3Crect%20x%3D%22190%22%20y%3D%2285%22%20width%3D%22130%22%20height%3D%2287%22%20rx%3D%225%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22105%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m3%3C%2Ftext%3E%3Crect%20x%3D%22202%22%20y%3D%22115%22%20width%3D%22106%22%20height%3D%2242%22%20rx%3D%224%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%23d97706%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22141%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Emodule%20m1%3C%2Ftext%3E%3Ctext%20x%3D%2280%22%20y%3D%22195%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%E5%90%84%E8%87%AA%E7%8D%A8%E7%AB%8B%E5%AE%A3%E5%91%8A%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22195%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Em1%20%E7%82%BA%E5%8D%80%E5%9F%9F%E6%A8%A1%E7%B5%84%3C%2Ftext%3E%3C%2Fsvg%3E" style="aspect-ratio:734 / 453"/><hr/><img alt="兩種寫法的例化階層可以相同 · m3 · m2 (i4) · m1 (i1)" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20125%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ctext%20x%3D%22170%22%20y%3D%2213%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%E5%85%A9%E7%A8%AE%E5%AF%AB%E6%B3%95%E7%9A%84%E4%BE%8B%E5%8C%96%E9%9A%8E%E5%B1%A4%E5%8F%AF%E4%BB%A5%E7%9B%B8%E5%90%8C%3C%2Ftext%3E%3Crect%20x%3D%22120%22%20y%3D%2225%22%20width%3D%22100%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20fill%3D%22currentColor%22%3Em3%3C%2Ftext%3E%3Cpath%20d%3D%22M170%2057%20V70%20H85%20V83%20M170%2070%20H255%20V83%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2283%22%20width%3D%22100%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2364748b%22%2F%3E%3Crect%20x%3D%22205%22%20y%3D%2283%22%20width%3D%22100%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.15%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22103%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Em2%20(i4)%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22103%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%3Em1%20(i1)%3C%2Ftext%3E%3C%2Fsvg%3E" style="aspect-ratio:734 / 270"/></figure>
+<h3><strong>這樣做有什麼差異？</strong></h3>
+<p>主要差異在於 <span><strong>Scope（作用域）</strong></span>，而不是硬體架構。</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>比較</p></th><th scope="col"><p>一般 Module</p></th><th scope="col"><p>Nested Module</p></th></tr><tr><td><p>宣告位置</p></td><td><p>Module 外部</p></td><td><p>Module 內部</p></td></tr><tr><td><p>可見範圍</p></td><td><p>一般全域模組定義</p></td><td><p>受外層 Module 作用域限制</p></td></tr><tr><td><p>模組重複使用</p></td><td><p>方便</p></td><td><p>較受限制</p></td></tr><tr><td><p>硬體功能</p></td><td><p>取決於內部設計</p></td><td><p>取決於內部設計</p></td></tr></tbody></table></div>
+<p>對於你現在的 RTL 專案重構，我仍然建議維持獨立 Module 的寫法，這樣比較容易維護、交接及重複使用，也比較不用擔心不同綜合工具的支援程度。</p>
+<p>這一頁理解觀念就好，不需要花太多時間練習。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>巢狀宣告會限制內部模組的作用域，兩種寫法仍可形成相同的例化階層。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="index.html" rel="prev">← Overview</a><a href="p26.html" rel="next">P26 · Enhanced Port Declarations →</a></nav>
+</main>
+</div>
+</body>
+</html>

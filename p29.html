@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P29 · ALU Example · Design Hierarchy</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a aria-current="page" href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Design Hierarchy · P29</p>
+<h1>ALU Example</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>沿著連接圖追蹤子模組的埠連接。</p>
+</section>
+<p class="source-question"><a href="p27.html#lesson-29">Original question · P27</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-29"><strong>3. P29：Example（ALU 實際範例）</strong></h2>
+<p>這一頁就是把前面介紹的連接方式全部整合在一起。</p>
+<p>我將講義中的程式碼重新排版，方便閱讀，沒有改變其連接方式。</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">module </span><span class="hljs-type">alu</span>(</span>
+<span>    <span class="hljs-keyword">output </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">result</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">ain</span>, <span class="hljs-variable">bin</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic        </span><span class="hljs-variable">sel</span>,</span>
+<span>    <span class="hljs-keyword">input  </span><span class="hljs-type">logic        </span><span class="hljs-variable">clock</span>, <span class="hljs-variable">rstn</span></span>
+<span>);</span>
+<span></span>
+<span>    <span class="hljs-type">logic </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">adder_out</span>, <span class="hljs-variable">sub_out</span>;</span>
+<span></span>
+<span>    <span class="hljs-type">adder </span><span class="hljs-literal">U1 </span>(</span>
+<span>        .<span class="hljs-attr">ain</span>(<span class="hljs-variable">ain</span>),</span>
+<span>        .<span class="hljs-attr">bin</span>(<span class="hljs-variable">bin</span>),</span>
+<span>        .<span class="hljs-attr">out</span>(<span class="hljs-variable">adder_out</span>),</span>
+<span>        .<span class="hljs-attr">co</span>(<span class="hljs-comment">/* not used */</span>)</span>
+<span>    );</span>
+<span></span>
+<span>    <span class="hljs-type">sub </span><span class="hljs-literal">U2 </span>(</span>
+<span>        .<span class="hljs-attr">ain</span>,</span>
+<span>        .<span class="hljs-attr">bin</span>,</span>
+<span>        .<span class="hljs-attr">out</span>(<span class="hljs-variable">sub_out</span>)</span>
+<span>    );</span>
+<span></span>
+<span>    <span class="hljs-type">regs </span><span class="hljs-literal">U3 </span>(</span>
+<span>        .<span class="hljs-attr">in1</span>(<span class="hljs-variable">adder_out</span>),</span>
+<span>        .<span class="hljs-attr">in2</span>(<span class="hljs-variable">sub_out</span>),</span>
+<span>        .<span class="hljs-operator">*</span></span>
+<span><span class="hljs-operator">    </span>);</span>
+<span></span>
+<span><span class="hljs-keyword">endmodule</span></span></span></code></pre>
+</div>
+<h3><strong>整體硬體架構</strong></h3>
+<figure class="diagram"><img alt="alu · adder · U1 · sub · U2 · regs · U3 · ain · bin · adder_out · sub_out · in1 · in2 · result · sel · clock · rstn · co 未連接" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20340%20275%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3Cmarker%20id%3D%22aluarr%22%20markerWidth%3D%227%22%20markerHeight%3D%227%22%20refX%3D%226%22%20refY%3D%223%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%200%20L6%203%20L0%206%20Z%22%20fill%3D%22%2364748b%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%22330%22%20height%3D%22263%22%20rx%3D%227%22%20stroke%3D%22%23888888%22%20stroke-dasharray%3D%225%204%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%2217%22%20y%3D%2224%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%20font-weight%3D%22bold%22%3Ealu%3C%2Ftext%3E%3Crect%20x%3D%2275%22%20y%3D%2242%22%20width%3D%2285%22%20height%3D%2265%22%20rx%3D%225%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%232563eb%22%2F%3E%3Crect%20x%3D%2275%22%20y%3D%22152%22%20width%3D%2285%22%20height%3D%2265%22%20rx%3D%225%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%232563eb%22%2F%3E%3Ctext%20x%3D%22117%22%20y%3D%2271%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Eadder%3C%2Ftext%3E%3Ctext%20x%3D%22117%22%20y%3D%2289%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EU1%3C%2Ftext%3E%3Ctext%20x%3D%22117%22%20y%3D%22181%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Esub%3C%2Ftext%3E%3Ctext%20x%3D%22117%22%20y%3D%22199%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EU2%3C%2Ftext%3E%3Crect%20x%3D%22235%22%20y%3D%22100%22%20width%3D%2265%22%20height%3D%2280%22%20rx%3D%225%22%20fill%3D%22%230d9488%22%20fill-opacity%3D%22.1%22%20stroke%3D%22%230d9488%22%2F%3E%3Ctext%20x%3D%22267%22%20y%3D%22135%22%20font-size%3D%2214%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Eregs%3C%2Ftext%3E%3Ctext%20x%3D%22267%22%20y%3D%22151%22%20font-size%3D%2211%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3EU3%3C%2Ftext%3E%3Cg%20stroke%3D%22%2364748b%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20marker-end%3D%22url(%23aluarr)%22%3E%3Cpath%20d%3D%22M14%2059%20H75%22%2F%3E%3Cpath%20d%3D%22M14%2086%20H75%22%2F%3E%3Cpath%20d%3D%22M39%2059%20V169%20H75%22%2F%3E%3Cpath%20d%3D%22M53%2086%20V196%20H75%22%2F%3E%3Cpath%20d%3D%22M160%2065%20H203%20V115%20H235%22%2F%3E%3Cpath%20d%3D%22M160%20178%20H203%20V163%20H235%22%2F%3E%3Cpath%20d%3D%22M300%20140%20H329%22%2F%3E%3Cpath%20d%3D%22M248%20246%20V180%22%2F%3E%3Cpath%20d%3D%22M267%20246%20V180%22%2F%3E%3Cpath%20d%3D%22M286%20246%20V180%22%2F%3E%3C%2Fg%3E%3Cg%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%3Ctext%20x%3D%2213%22%20y%3D%2252%22%3Eain%3C%2Ftext%3E%3Ctext%20x%3D%2213%22%20y%3D%2280%22%3Ebin%3C%2Ftext%3E%3Ctext%20x%3D%22195%22%20y%3D%2257%22%20text-anchor%3D%22middle%22%3Eadder_out%3C%2Ftext%3E%3Ctext%20x%3D%22190%22%20y%3D%22193%22%20text-anchor%3D%22middle%22%3Esub_out%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22109%22%20text-anchor%3D%22end%22%3Ein1%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22157%22%20text-anchor%3D%22end%22%3Ein2%3C%2Ftext%3E%3Ctext%20x%3D%22316%22%20y%3D%22130%22%20text-anchor%3D%22middle%22%3Eresult%3C%2Ftext%3E%3Ctext%20x%3D%22248%22%20y%3D%22258%22%20text-anchor%3D%22middle%22%3Esel%3C%2Ftext%3E%3Ctext%20x%3D%22267%22%20y%3D%22234%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate(-90%20267%20234)%22%3Eclock%3C%2Ftext%3E%3Ctext%20x%3D%22286%22%20y%3D%22258%22%20text-anchor%3D%22middle%22%3Erstn%3C%2Ftext%3E%3C%2Fg%3E%3Cpath%20d%3D%22M160%2094%20H177%22%20stroke%3D%22%23999%22%20stroke-dasharray%3D%223%202%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M174%2090%20L182%2098%20M182%2090%20L174%2098%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22185%22%20y%3D%2288%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3Eco%20%E6%9C%AA%E9%80%A3%E6%8E%A5%3C%2Ftext%3E%3C%2Fsvg%3E" style="aspect-ratio:734 / 594"/><figcaption>根據講義 Port Connection 繪製的模組連接圖，未推定 regs 的內部電路。</figcaption></figure>
+<h3><strong>U1：一般的 Port Connection</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">adder </span><span class="hljs-literal">U1 </span>(</span>
+<span>    .<span class="hljs-attr">ain</span>(<span class="hljs-variable">ain</span>),</span>
+<span>    .<span class="hljs-attr">bin</span>(<span class="hljs-variable">bin</span>),</span>
+<span>    .<span class="hljs-attr">out</span>(<span class="hljs-variable">adder_out</span>),</span>
+<span>    .<span class="hljs-attr">co</span>()</span>
+<span>);</span></span></code></pre>
+</div>
+<p>使用完整的 Port Connection 寫法。</p>
+<p>其中 <code>.co()</code> 代表 Carry Out 不需要使用，因此不連接。</p>
+<h3><strong>U2：使用 </strong><code>.name</code></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">sub </span><span class="hljs-literal">U2 </span>(</span>
+<span>    .<span class="hljs-attr">ain</span>,</span>
+<span>    .<span class="hljs-attr">bin</span>,</span>
+<span>    .<span class="hljs-attr">out</span>(<span class="hljs-variable">sub_out</span>)</span>
+<span>);</span></span></code></pre>
+</div>
+<p>等效於：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">sub </span><span class="hljs-literal">U2 </span>(</span>
+<span>    .<span class="hljs-attr">ain</span>(<span class="hljs-variable">ain</span>),</span>
+<span>    .<span class="hljs-attr">bin</span>(<span class="hljs-variable">bin</span>),</span>
+<span>    .<span class="hljs-attr">out</span>(<span class="hljs-variable">sub_out</span>)</span>
+<span>);</span></span></code></pre>
+</div>
+<p>因為 <code>ain</code>、<code>bin</code> 名稱相同，所以可以簡化。</p>
+<h3><strong>U3：使用 </strong><code>.*</code></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">regs </span><span class="hljs-literal">U3 </span>(</span>
+<span>    .<span class="hljs-attr">in1</span>(<span class="hljs-variable">adder_out</span>),</span>
+<span>    .<span class="hljs-attr">in2</span>(<span class="hljs-variable">sub_out</span>),</span>
+<span>    .<span class="hljs-operator">*</span></span>
+<span>);</span></span></code></pre>
+</div>
+<p>按照講義標示，完整展開就是：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">regs </span><span class="hljs-literal">U3 </span>(</span>
+<span>    .<span class="hljs-attr">in1</span>(<span class="hljs-variable">adder_out</span>),</span>
+<span>    .<span class="hljs-attr">in2</span>(<span class="hljs-variable">sub_out</span>),</span>
+<span>    .<span class="hljs-attr">sel</span>(<span class="hljs-variable">sel</span>),</span>
+<span>    .<span class="hljs-attr">result</span>(<span class="hljs-variable">result</span>),</span>
+<span>    .<span class="hljs-attr">clock</span>(<span class="hljs-variable">clock</span>),</span>
+<span>    .<span class="hljs-attr">rstn</span>(<span class="hljs-variable">rstn</span>)</span>
+<span>);</span></span></code></pre>
+</div>
+<p><code>in1</code>、<code>in2</code> 已經明確指定連接對象，因此 <code>.*</code> 只會處理剩下的 Port。</p>
+<hr/>
+<h2 id="coding-style-29"><strong>4. 實務 Coding Style 建議</strong></h2>
+<p>考量你目前正在準備 RTL 專案重構與交接，我會這樣選擇：</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>寫法</p></th><th scope="col"><p>可讀性</p></th><th scope="col"><p>建議程度</p></th></tr><tr><td><p><code>.clk(clk)</code></p></td><td><p>明確、容易追蹤</p></td><td><p>★★★★★</p></td></tr><tr><td><p><code>.clk</code></p></td><td><p>簡潔、仍可辨認</p></td><td><p>★★★★☆</p></td></tr><tr><td><p><code>.*</code></p></td><td><p>最簡短，但連接關係隱藏</p></td><td><p>★★☆☆☆</p></td></tr></tbody></table></div>
+<p>尤其是你的超解析加速器，模組之間存在大量 Data、Valid、Ready 等訊號，我會偏向使用完整的 Port Connection，讓接手的人容易追蹤資料流。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-29">Quiz · P28–29 · Port Connections</a></p>
+<h2><strong>6. 這三頁需要掌握到什麼程度？</strong></h2>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>章節</p></th><th scope="col"><p>RTL 設計</p></th><th scope="col"><p>UVM 先備知識</p></th></tr><tr><td><p>P27 Named Ending Statements</p></td><td><p>★★★☆☆</p></td><td><p>★★★☆☆</p></td></tr><tr><td><p>P28 <code>.name</code>、<code>.*</code></p></td><td><p>★★★★☆</p></td><td><p>★★★☆☆</p></td></tr><tr><td><p>P29 ALU Example</p></td><td><p>★★★★☆</p></td><td><p>★★★☆☆</p></td></tr></tbody></table></div>
+<p>這三頁主要還是在講語法上的便利性，沒有太多新的硬體設計觀念。理解並且能自己展開簡化語法就可以了。</p>
+<p>接下來 P30 的 <span><strong>Packages</strong></span> 才是值得仔細學習的內容，因為它會直接影響後面的 <code>typedef</code>、<code>struct</code>、<code>class</code>，以及 UVM 的程式組織方式。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>ALU 範例將完整連接和簡寫混用。沿著圖把簡寫展開，就能逐一確認訊號去向。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p28.html" rel="prev">← P28 · Simplified Netlists of Module Instances</a><a href="p30.html" rel="next">P30 · What is Package? →</a></nav>
+</main>
+</div>
+</body>
+</html>

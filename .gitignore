@@ -1,0 +1,12 @@
+# Publish only the standalone website and its shared assets.
+*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/p[0-9]*.html
+!/quiz.html
+!/assets/
+!/assets/lesson.css
+!/assets/lesson.js
+!/assets/sidebar.js

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P42 · Packed vs. Unpacked Arrays · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a aria-current="page" href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P42</p>
+<h1>Packed vs. Unpacked Arrays</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>比較 Packed Array 和 Unpacked Array 的運算規則，再操作 1K × 16-bit Memory 的單一元素。</p>
+</section>
+<p class="source-question"><a href="p39.html#lesson-42">Original question · P39</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-42"><strong>4. P42：Packed vs. Unpacked Arrays</strong></h2>
+<p><span><strong>這是這四頁最值得仔細理解的一頁。</strong></span></p>
+<p>雖然兩種 Array 都可以儲存相同數量的 bit，但是 SystemVerilog 對它們的資料組織方式及運算規則不同。</p>
+<h3><strong>① Packed Array</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">bit </span>[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">p</span>;</span></span></code></pre>
+</div>
+<div class="diagram" id="packed-vector-diagram"><span>一個完整的 4-bit 向量</span><div class="diagram-track"><div class="packed-cells" style="--packed-columns:4"><div class="lesson-box"><p><span><strong>p[</strong><strong>3</strong><strong>]</strong></span></p></div><div class="lesson-box"><p><span><strong>p[</strong><strong>2</strong><strong>]</strong></span></p></div><div class="lesson-box"><p><span><strong>p[</strong><strong>1</strong><strong>]</strong></span></p></div><div class="lesson-box"><p><span><strong>p[</strong><strong>0</strong><strong>]</strong></span></p></div></div><img alt="可以視為一個 4-bit 數值" height="70" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20320%2030%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M2%202%20V10%20H158%20L160%2017%20L162%2010%20H318%20V2%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.6%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2229%22%20font-size%3D%2212%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%E5%8F%AF%E4%BB%A5%E8%A6%96%E7%82%BA%E4%B8%80%E5%80%8B%204-bit%20%E6%95%B8%E5%80%BC%3C%2Ftext%3E%3C%2Fsvg%3E" width="743"/></div></div>
+<p>因此可以直接進行：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">p </span><span class="hljs-operator">= </span><span class="hljs-number">4'b1010</span>;</span>
+<span></span>
+<span><span class="hljs-variable">p </span><span class="hljs-operator">= </span><span class="hljs-variable">p </span><span class="hljs-operator">+ </span><span class="hljs-number">1</span>;    <span class="hljs-comment">// 算術運算</span></span>
+<span><span class="hljs-variable">p </span><span class="hljs-operator">= ~</span><span class="hljs-variable">p</span>;       <span class="hljs-comment">// 位元反相</span></span>
+<span><span class="hljs-variable">p </span><span class="hljs-operator">= </span><span class="hljs-variable">p </span><span class="hljs-operator">&lt;&lt; </span><span class="hljs-number">1</span>;   <span class="hljs-comment">// 位移</span></span>
+<span><span class="hljs-variable">p</span>[<span class="hljs-number">3</span>:<span class="hljs-number">2</span>] <span class="hljs-operator">= </span><span class="hljs-number">0</span>;   <span class="hljs-comment">// 位元切割</span></span></span></code></pre>
+</div>
+<p>Packed Array 可以視為一個完整的整數向量進行運算。</p>
+<h3><strong>② Unpacked Array</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">bit </span><span class="hljs-variable">a </span>[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>];</span></span></code></pre>
+</div>
+<div class="lesson-box"><span>四個獨立的 1-bit 陣列元素</span><div class="lesson-row"><div class="lesson-box"><span>Index 3</span></div><div class="lesson-box"><p><span><strong>a[</strong><strong>3</strong><strong>]</strong></span></p></div></div><div class="lesson-row"><div class="lesson-box"><span>Index 2</span></div><div class="lesson-box"><p><span><strong>a[</strong><strong>2</strong><strong>]</strong></span></p></div></div><div class="lesson-row"><div class="lesson-box"><span>Index 1</span></div><div class="lesson-box"><p><span><strong>a[</strong><strong>1</strong><strong>]</strong></span></p></div></div><div class="lesson-row"><div class="lesson-box"><span>Index 0</span></div><div class="lesson-box"><p><span><strong>a[</strong><strong>0</strong><strong>]</strong></span></p></div></div></div>
+<p>可以對每個元素分別操作：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">a</span>[<span class="hljs-number">0</span>] <span class="hljs-operator">= </span><span class="hljs-number">1</span>;</span>
+<span><span class="hljs-variable">a</span>[<span class="hljs-number">1</span>] <span class="hljs-operator">= </span><span class="hljs-number">0</span>;</span>
+<span><span class="hljs-variable">a</span>[<span class="hljs-number">2</span>] <span class="hljs-operator">= </span><span class="hljs-number">1</span>;</span>
+<span><span class="hljs-variable">a</span>[<span class="hljs-number">3</span>] <span class="hljs-operator">= </span><span class="hljs-number">0</span>;</span></span></code></pre>
+</div>
+<p>或者使用前面 P34 的 Assignment Pattern：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">a </span><span class="hljs-operator">= '</span>{<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>};</span></span></code></pre>
+</div>
+<p>但是不能直接把整個 Unpacked Array 當作一個整數向量進行算術運算。</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-variable">a </span><span class="hljs-operator">+ </span><span class="hljs-number">1</span>;  <span class="hljs-comment">// Illegal</span></span>
+<span><span class="hljs-variable">a </span><span class="hljs-operator">= ~</span><span class="hljs-variable">a</span>;     <span class="hljs-comment">// Illegal</span></span></span></code></pre>
+</div>
+<p>如果要將每個元素反相，可以使用：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">foreach </span>(<span class="hljs-variable">a</span>[<span class="hljs-variable">i</span>])</span>
+<span>    <span class="hljs-variable">a</span>[<span class="hljs-variable">i</span>] <span class="hljs-operator">= ~</span><span class="hljs-variable">a</span>[<span class="hljs-variable">i</span>];</span></span></code></pre>
+</div>
+<h3><strong>兩種 Array 的核心差異</strong></h3>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>特性</p></th><th scope="col"><p>Packed</p></th><th scope="col"><p>Unpacked</p></th></tr><tr><td><p>宣告位置</p></td><td><p>變數名稱左側</p></td><td><p>變數名稱右側</p></td></tr><tr><td><p>範例</p></td><td><p><code>bit [3:0] p</code></p></td><td><p><code>bit a [3:0]</code></p></td></tr><tr><td><p>資料觀念</p></td><td><p>一個位元向量</p></td><td><p>多個陣列元素</p></td></tr><tr><td><p>整體算術運算</p></td><td><p>可以</p></td><td><p>不可以直接進行</p></td></tr><tr><td><p>整體位元運算</p></td><td><p>可以</p></td><td><p>不可以直接進行</p></td></tr><tr><td><p>Index 存取</p></td><td><p>可以</p></td><td><p>可以</p></td></tr><tr><td><p>Slice</p></td><td><p>可以</p></td><td><p>固定大小陣列也支援陣列切片</p></td></tr><tr><td><p>整體陣列賦值</p></td><td><p>可以</p></td><td><p>符合型態規則時可以</p></td></tr></tbody></table></div>
+<p>注意，Unpacked 不代表只能逐一賦值，它同樣可以進行整體陣列複製。</p>
+<hr/>
+<h2 id="memory-example"><strong>5. P42：1K × 16-bit Memory 範例</strong></h2>
+<p>講義下半部比較兩種儲存相同資料量的宣告方式。</p>
+<h3><strong>① Unpacked Memory</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">bit </span>[<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">memory </span>[<span class="hljs-number">1023</span>:<span class="hljs-number">0</span>];</span></span></code></pre>
+</div>
+<p>這代表 1024 個元素，每個元素為 16-bit Packed Vector。</p>
+<div class="lesson-box array-matrix"><span>Unpacked Dimension：1024 個元素</span><div class="array-matrix-row" style="--columns:16"><span>memory[1023]</span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span></div><div class="array-matrix-row" style="--columns:16"><span>memory[1022]</span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span></div><div class="array-matrix-row" style="--columns:16"><span>memory[⋮]</span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span></div><div class="array-matrix-row" style="--columns:16"><span>memory[1]</span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span></div><div class="array-matrix-row" style="--columns:16"><span>memory[0]</span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span><span class="array-matrix-bit"></span></div><div class="lesson-row"><div class="lesson-box"><span>Packed Dimension：16 bits</span></div></div></div>
+<p>講義中的操作：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">memory</span>[<span class="hljs-variable">i</span>] <span class="hljs-operator">= ~</span><span class="hljs-variable">memory</span>[<span class="hljs-variable">i</span>];</span>
+<span></span>
+<span><span class="hljs-variable">memory</span>[<span class="hljs-variable">i</span>][<span class="hljs-number">15</span>:<span class="hljs-number">8</span>] <span class="hljs-operator">= </span><span class="hljs-number">0</span>;</span></span></code></pre>
+</div>
+<p>第一行將第 i 個元素的 16 個 bits 全部反相。</p>
+<p>第二行則將該元素的高 8 bits 清除為 0。</p>
+<section aria-labelledby="memory-operations-title" class="literal-demo" data-memory-operations="" id="memory-operations-demo">
+<div id="memory-operations-title"><p><span><strong>Memory 元素操作示範</strong></span></p></div>
+<span>假設 memory[i] = 16'hABCD</span>
+<fieldset class="demo-options"><legend>Operation</legend><label><input name="memory-operation" type="radio" value="original"/><span>原始值</span></label><label><input name="memory-operation" type="radio" value="invert"/><span>反相</span></label><label><input checked="" name="memory-operation" type="radio" value="clear-high"/><span>高 8 bits 清零</span></label></fieldset>
+<div class="memory-halves"><span>[15:8]</span><span>[7:0]</span></div>
+<div aria-hidden="true" class="literal-cells memory-bit-row" data-demo-cells=""><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span></div>
+<div aria-live="polite" class="lesson-box">
+<span>運算結果</span>
+<strong class="lesson-stat" data-memory-result="">16'h00CD</strong>
+<code data-memory-code="">memory[i][15:8] = 0;</code>
+</div>
+</section>
+<h3><strong>② Packed Memory</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">bit </span>[<span class="hljs-number">1023</span>:<span class="hljs-number">0</span>][<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">Frame</span>;</span></span></code></pre>
+</div>
+<p>這裡兩個維度都放在變數名稱左邊，因此都是 Packed Dimension。</p>
+<div class="diagram" id="packed-frame-diagram"><span>整個 Frame 可以視為一個連續的 16384-bit 向量</span><div class="diagram-track"><div class="packed-cells" style="--packed-columns:5"><div class="lesson-box"><p><span><strong>1023</strong></span></p><span>16 bits</span></div><div class="lesson-box"><p><span><strong>1022</strong></span></p><span>16 bits</span></div><div class="lesson-box"><p><span><strong>⋯</strong></span></p><span></span></div><div class="lesson-box"><p><span><strong>1</strong></span></p><span>16 bits</span></div><div class="lesson-box"><p><span><strong>0</strong></span></p><span>16 bits</span></div></div><img alt="1024 × 16 = 16384 bits" height="84" src="data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb(13%2C%2013%2C%2013)%22%20viewBox%3D%220%200%20320%2036%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M2%201%20V12%20H157%20L160%2019%20L163%2012%20H318%20V1%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.5%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2234%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E1024%20%C3%97%2016%20%3D%2016384%20bits%3C%2Ftext%3E%3C%2Fsvg%3E" width="743"/></div></div>
+<p>因此講義才可以直接寫：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">Frame </span><span class="hljs-operator">= ~</span><span class="hljs-variable">Frame</span>;</span></span></code></pre>
+</div>
+<p>將所有 16384 個 bits 同時進行反相運算。</p>
+<p>當然也可以分別存取：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-variable">Frame</span>[<span class="hljs-number">0</span>]        <span class="hljs-comment">// 16 bits</span></span>
+<span><span class="hljs-variable">Frame</span>[<span class="hljs-number">10</span>]       <span class="hljs-comment">// 16 bits</span></span>
+<span><span class="hljs-variable">Frame</span>[<span class="hljs-number">10</span>][<span class="hljs-number">7</span>]    <span class="hljs-comment">// 1 bit</span></span>
+<span><span class="hljs-variable">Frame</span>[<span class="hljs-number">10</span>][<span class="hljs-number">15</span>:<span class="hljs-number">8</span>] <span class="hljs-comment">// 8 bits</span></span></span></code></pre>
+</div>
+<h3><strong>要特別注意講義的記憶體示意圖</strong></h3>
+<p>講義將 Unpacked Array 畫成不連續的儲存空間，Packed Array 畫成連續的儲存空間。</p>
+<p>這是用來幫助理解資料組織方式，<span><strong>不代表綜合後 Unpacked Array 一定是不連續的實體記憶體，也不代表 Packed Array 一定比較節省 FPGA 資源。</strong></span></p>
+<p>實際硬體資源取決於讀寫方式、RTL 描述與綜合工具。</p>
+<hr/>
+<h2 id="accelerator-example"><strong>6. 應用在你的超解析加速器</strong></h2>
+<p>這裡我用你之前的 Conv2 八通道資料來舉例。</p>
+<p>假設每個 Channel 都是 8-bit。</p>
+<div class="lesson-box"><p><span><strong>Unpacked Array</strong></span></p><div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">feature </span>[<span class="hljs-number">0</span>:<span class="hljs-number">7</span>];</span></span></code></pre>
+</div><div class="lesson-grid channel-grid"><div><div class="lesson-box"><p><span><strong>CH </strong><strong>0</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>1</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>2</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>3</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>4</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>5</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>6</strong></span></p><span>8 bits</span></div></div><div><div class="lesson-box"><p><span><strong>CH </strong><strong>7</strong></span></p><span>8 bits</span></div></div></div><span>適合以 Channel 為單位進行獨立的資料處理。</span><hr/><p><span><strong>Packed Array</strong></span></p><div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>][<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">feature</span>;</span></span></code></pre>
+</div><div class="lesson-row"><div class="lesson-box"><p>CH7</p><span>8b</span></div><div class="lesson-box"><p>CH6</p><span>8b</span></div><div class="lesson-box"><p>CH5</p><span>8b</span></div><div class="lesson-box"><p>CH4</p><span>8b</span></div><div class="lesson-box"><p>CH3</p><span>8b</span></div><div class="lesson-box"><p>CH2</p><span>8b</span></div><div class="lesson-box"><p>CH1</p><span>8b</span></div><div class="lesson-box"><p>CH0</p><span>8b</span></div></div><span>除了能以 Channel 存取，也可以直接視為一個 64-bit 向量進行傳輸或位元運算。</span></div>
+<p>實務上我會這樣選擇：</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>使用情境</p></th><th scope="col"><p>建議</p></th></tr><tr><td><p>Line Buffer</p></td><td><p>Unpacked</p></td></tr><tr><td><p>Convolution Weight Memory</p></td><td><p>Unpacked</p></td></tr><tr><td><p>Feature Map Buffer</p></td><td><p>Unpacked</p></td></tr><tr><td><p>AXI4-Stream TDATA</p></td><td><p>Packed</p></td></tr><tr><td><p>多通道資料打包</p></td><td><p>Packed</p></td></tr><tr><td><p>UVM Transaction 的位元資料</p></td><td><p>Packed</p></td></tr><tr><td><p>UVM 多筆 Transaction 儲存</p></td><td><p>Unpacked 類陣列或 Queue</p></td></tr></tbody></table></div>
+<p>這些是實作上的建議，不是語言的強制規定。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-42">Quiz · P39–42 · Casting and Arrays</a></p>
+<h2><strong>8. 這四頁的學習優先程度</strong></h2>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>觀念</p></th><th scope="col"><p>RTL Design</p></th><th scope="col"><p>UVM</p></th></tr><tr><td><p>Type Casting</p></td><td><p>★★★★☆</p></td><td><p>★★★★★</p></td></tr><tr><td><p>Size Casting</p></td><td><p>★★★★★</p></td><td><p>★★★☆☆</p></td></tr><tr><td><p>Sign Casting</p></td><td><p>★★★★★</p></td><td><p>★★★★☆</p></td></tr><tr><td><p>Dynamic Casting</p></td><td><p>★★☆☆☆</p></td><td><p>★★★★★</p></td></tr><tr><td><p>Packed Array</p></td><td><p>★★★★★</p></td><td><p>★★★★★</p></td></tr><tr><td><p>Unpacked Array</p></td><td><p>★★★★★</p></td><td><p>★★★★★</p></td></tr></tbody></table></div>
+<p>現階段你尤其要掌握以下三種宣告：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b </span>[<span class="hljs-number">0</span>:<span class="hljs-number">3</span>];</span>
+<span><span class="hljs-type">logic </span>[<span class="hljs-number">3</span>:<span class="hljs-number">0</span>][<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">c</span>;</span></span></code></pre>
+</div>
+<p><code>a</code> 是一個 8-bit 向量；<code>b</code> 是四個 8-bit 陣列元素；<code>c</code> 則是一個可以分成四組 8-bit 的 32-bit Packed Vector。</p>
+<p>理解這三者的差異，之後學習 <span><strong>Packed Structure、Unpacked Structure、Union</strong></span> 就會容易很多。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>Packed Array 可以視為連續位元向量；Unpacked Array 可以按索引存取或做整體陣列複製。實體硬體取決於描述與綜合工具。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p41.html" rel="prev">← P41 · Arrays</a><a href="p43.html" rel="next">P43 · Data Types →</a></nav>
+</main>
+</div>
+</body>
+</html>

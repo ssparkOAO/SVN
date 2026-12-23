@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P38 · 2-State Data Types · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a aria-current="page" href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P38</p>
+<h1>2-State Data Types</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>觀察轉成 2-State 時 X、Z 的變化，再比較 RTL 和 Testbench 的型態選擇。</p>
+</section>
+<p class="source-question"><a href="p35.html#lesson-38">Original question · P35</a></p>
+<article aria-label="Assistant" class="assistant">
+<span class="message-label">Assistant</span>
+<h2 id="page-38"><strong>4. P38：2-State Data Types</strong></h2>
+<p>這頁主要在說明為什麼 SystemVerilog 還要提供只能表示 0 和 1 的資料型態。</p>
+<h3><strong>特性一：初始值預設為 0</strong></h3>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">bit   </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b</span>;</span></span></code></pre>
+</div>
+<p>在沒有初始化、沒有其他訊號驅動的情況下：</p>
+<div class="lesson-box"><div class="lesson-box"><p><span><strong>logic [7:0] a</strong></span></p><div class="literal-cells static-bits"><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span><span class="literal-cell" data-value="x">X</span></div><span>4-State：預設為 Unknown</span></div><div class="lesson-box"><p><span><strong>bit [7:0] b</strong></span></p><div class="literal-cells static-bits"><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span></div><span>2-State：預設為 0</span></div></div>
+<h3><strong>特性二：X、Z 轉換成 0</strong></h3>
+<p>假設將 4-State 的變數指定給 2-State 變數：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-type">bit   </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">b</span>;</span>
+<span></span>
+<span><span class="hljs-keyword">initial begin</span></span>
+<span><span class="hljs-keyword">    </span><span class="hljs-variable">a </span><span class="hljs-operator">= </span><span class="hljs-number">8'b10xz_01zx</span>;</span>
+<span>    <span class="hljs-variable">b </span><span class="hljs-operator">= </span><span class="hljs-variable">a</span>;</span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre>
+</div>
+<figure class="diagram"><figcaption>4-State：a</figcaption><div class="literal-cells static-bits"><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="x">x</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="z">z</span><span class="literal-cell" data-value="x">x</span></div><div aria-hidden="true" class="state-arrows"><span class="">↓</span><span class="">↓</span><span class="state-change">↓</span><span class="state-change">↓</span><span class="">↓</span><span class="">↓</span><span class="state-change">↓</span><span class="state-change">↓</span></div><div class="literal-cells static-bits"><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="1">1</span><span class="literal-cell" data-value="0">0</span><span class="literal-cell" data-value="0">0</span></div><figcaption>2-State：b，所有 X、Z 都被轉換成 0。</figcaption></figure>
+<p>這個特性在 Verification 時要非常小心，因為它可能會掩蓋 RTL 的錯誤。</p>
+<p>例如 DUT 忘記做 Reset，原本輸出是 X，但是 Testbench 用 <code>bit</code> 接收之後，可能就看不到 X 了。</p>
+<h3><strong>特性三：為什麼需要 2-State？</strong></h3>
+<p>主要是因為不是所有模擬資料都需要表示 X 和 Z。</p>
+<p>例如 Testbench 裡面的迴圈控制：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">for </span>(<span class="hljs-type">int </span><span class="hljs-variable">i </span><span class="hljs-operator">= </span><span class="hljs-number">0</span>; <span class="hljs-variable">i </span><span class="hljs-operator">&lt; </span><span class="hljs-number">10</span>; <span class="hljs-variable">i</span><span class="hljs-operator">++</span>) <span class="hljs-keyword">begin</span></span>
+<span class="hljs-comment"><span class="hljs-keyword">    </span><span class="hljs-comment">// Testbench operation</span></span>
+<span><span class="hljs-keyword">end</span></span></span></code></pre>
+</div>
+<p>這個 <code>i</code> 只是控制執行次數，不需要表示 Unknown 或 High Impedance。</p>
+<p>其他使用情境包括：</p>
+<ul><li><p>Testbench 的控制旗標。</p></li><li><p>隨機測試資料。</p></li><li><p>軟體演算法的 Reference Model。</p></li><li><p>與 C/C++ 模型交換資料。</p></li><li><p>減少部分模擬資料的記憶體使用及運算負擔。</p></li></ul>
+<p>2-State 可能提升模擬效率，但不代表綜合後的硬體面積一定比較小。</p>
+<hr/>
+<h2 id="choosing-a-data-type"><strong>5. 實務上什麼時候使用哪一種？</strong></h2>
+<p>以 RTL Design 和未來 UVM 的應用來看：</p>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>使用情境</p></th><th scope="col"><p>建議型態</p></th></tr><tr><td><p>RTL Clock</p></td><td><p><code>logic</code></p></td></tr><tr><td><p>RTL Reset</p></td><td><p><code>logic</code></p></td></tr><tr><td><p>RTL Data</p></td><td><p><code>logic [N-1:0]</code></p></td></tr><tr><td><p>RTL 有號運算</p></td><td><p><code>logic signed [N-1:0]</code></p></td></tr><tr><td><p>RTL Valid / Ready</p></td><td><p><code>logic</code></p></td></tr><tr><td><p>Testbench Loop</p></td><td><p><code>int</code></p></td></tr><tr><td><p>Testbench Flag</p></td><td><p><code>bit</code></p></td></tr><tr><td><p>Testbench 封包資料</p></td><td><p><code>bit</code> 或 <code>logic</code></p></td></tr><tr><td><p>DUT 輸出監測</p></td><td><p><code>logic</code></p></td></tr><tr><td><p>Reference Model</p></td><td><p><code>int</code>、<code>byte</code> 等</p></td></tr><tr><td><p>多重驅動訊號</p></td><td><p><code>wire</code></p></td></tr></tbody></table></div>
+<p>例如你的 CNN Accelerator 內部就可以使用：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic signed </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>]  <span class="hljs-variable">feature</span>;</span>
+<span><span class="hljs-type">logic signed </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>]  <span class="hljs-variable">weight</span>;</span>
+<span><span class="hljs-type">logic signed </span>[<span class="hljs-number">15</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">product</span>;</span>
+<span><span class="hljs-type">logic signed </span>[<span class="hljs-number">31</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">accumulator</span>;</span>
+<span></span>
+<span><span class="hljs-type">logic </span><span class="hljs-variable">valid</span>;</span>
+<span><span class="hljs-type">logic </span><span class="hljs-variable">ready</span>;</span></span></code></pre>
+</div>
+<p>這樣不但明確定義了位元寬度與正負號，也保留了模擬時偵測 X 的能力。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-38">Quiz · P35–38 · Data Types</a></p>
+<h2><strong>7. 這四頁的重點整理</strong></h2>
+<div class="table-scroll" tabindex="0"><table><tbody><tr><th scope="col"><p>學習內容</p></th><th scope="col"><p>RTL Design</p></th><th scope="col"><p>UVM</p></th></tr><tr><td><p>4-State / 2-State</p></td><td><p>★★★★★</p></td><td><p>★★★★★</p></td></tr><tr><td><p>logic / reg / wire</p></td><td><p>★★★★★</p></td><td><p>★★★★☆</p></td></tr><tr><td><p>Signed / Unsigned</p></td><td><p>★★★★★</p></td><td><p>★★★★☆</p></td></tr><tr><td><p>Single Driver</p></td><td><p>★★★★★</p></td><td><p>★★★★☆</p></td></tr><tr><td><p>X / Z 型態轉換</p></td><td><p>★★★★☆</p></td><td><p>★★★★★</p></td></tr><tr><td><p>預設初始化數值</p></td><td><p>★★★★☆</p></td><td><p>★★★★★</p></td></tr></tbody></table></div>
+<p><span><strong>最重要的是不要混淆以下四個獨立的觀念：</strong></span></p>
+<ul><li><p>Bit Width：資料有多少 bit？</p></li><li><p>Signedness：有號還是無號？</p></li><li><p>State：能表示 0、1，還是也能表示 X、Z？</p></li><li><p>Net / Variable：訊號的驅動與賦值規則是什麼？</p></li></ul>
+<p>例如：</p>
+<div class="code-block">
+<div class="code-toolbar">
+<span>systemverilog</span>
+<div class="code-actions" hidden="">
+<button aria-pressed="false" data-wrap="" type="button">Wrap</button>
+<button data-copy="" type="button">Copy code</button>
+</div>
+</div>
+<pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-type">logic signed </span>[<span class="hljs-number">7</span>:<span class="hljs-number">0</span>] <span class="hljs-variable">data</span>;</span></span></code></pre>
+</div>
+<p>這就是一個 8-bit、Signed、4-State 的 Variable。</p>
+<p>只要先建立這四個觀念，接下來學習 <code>typedef</code>、<code>enum</code>、<code>struct</code> 和 <code>union</code> 就會容易許多。</p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>2-State 只能表示 0、1。驗證時若用 2-State 接收訊號，來自 RTL 的 X 和 Z 會被轉成 0。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p37.html" rel="prev">← P37 · 4-State Logic Data Type</a><a href="p39.html" rel="next">P39 · Static Casting →</a></nav>
+</main>
+</div>
+</body>
+</html>

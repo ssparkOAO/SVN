@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P48 · Legal and Illegal Enum Declarations · Literal Value and Data Types</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a aria-current="page" href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">Literal Value and Data Types · P45–P50 · P48</p>
+<h1>Legal and Illegal Enum Declarations</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>依序檢查位元寬度、X／Z 列舉值及自動數值分配的宣告範例。</p>
+</section>
+<article aria-label="Assistant" class="assistant source-lesson">
+<span class="message-label">Assistant</span>
+<h2 style=";font-weight:600"><strong>4. P48：Enum 的合法與非法宣告</strong></h2>
+<p>這一頁提供三個特殊例子。</p>
+<h3 style=";font-weight:600"><strong>範例一：位元寬度不足</strong></h3>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">logic </span>{</span>
+<span> <span class="hljs-variable">A </span><span class="hljs-operator">= </span><span class="hljs-number">1'b0</span>,</span>
+<span> <span class="hljs-variable">B</span>,</span>
+<span> <span class="hljs-variable">C</span></span>
+<span>} <span class="hljs-variable">list5</span>;</span></span></code></pre></div>
+<p>由於 <code>logic</code> 沒有指定位元範圍，所以只有 1-bit。</p>
+<p>按照自動分配規則：</p>
+<div class="source-box" style="border: 1px solid var(--color-border); border-radius: var(--dil-radius-lg); --w-box-gutter-block-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-block-start: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-start: calc(var(--spacing, 0.25rem) * 3); padding-block: calc(var(--spacing, 0.25rem) * 3); padding-inline: calc(var(--spacing, 0.25rem) * 3); gap: calc(var(--spacing, 0.25rem) * 2);;display:flex;flex-direction:column"><div class="source-row" style=";display:flex;flex-direction:row"><p><span><strong>A</strong></span></p><div class="source-spacer"></div><p><code>0</code></p><svg class="source-icon" data-d-component="icon" fill="currentColor" height="1em" style="color: var(--color-text-success); font-size: 16px;" viewBox="0 0 24 24" width="1em"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"></path></svg></div><div class="source-row" style=";display:flex;flex-direction:row"><p><span><strong>B</strong></span></p><div class="source-spacer"></div><p><code>1</code></p><svg class="source-icon" data-d-component="icon" fill="currentColor" height="1em" style="color: var(--color-text-success); font-size: 16px;" viewBox="0 0 24 24" width="1em"><path d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM16.0755 7.93219C16.5272 8.25003 16.6356 8.87383 16.3178 9.32549L11.5678 16.0755C11.3931 16.3237 11.1152 16.4792 10.8123 16.4981C10.5093 16.517 10.2142 16.3973 10.0101 16.1727L7.51006 13.4227C7.13855 13.014 7.16867 12.3816 7.57733 12.0101C7.98598 11.6386 8.61843 11.6687 8.98994 12.0773L10.6504 13.9039L14.6822 8.17451C15 7.72284 15.6238 7.61436 16.0755 7.93219Z" fill="currentColor"></path></svg></div><div class="source-row" style=";display:flex;flex-direction:row"><p><span><strong>C</strong></span></p><div class="source-spacer"></div><p><code>2</code></p><svg class="source-icon" data-d-component="icon" fill="currentColor" height="1em" style="color: var(--color-text-danger); font-size: 16px;" viewBox="0 0 24 24" width="1em"><path d="M10.207 8.793a1 1 0 0 0-1.414 1.414L10.586 12l-1.793 1.793a1 1 0 1 0 1.414 1.414L12 13.414l1.793 1.793a1 1 0 0 0 1.414-1.414L13.414 12l1.793-1.793a1 1 0 0 0-1.414-1.414L12 10.586l-1.793-1.793Z"></path><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2ZM4 12a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z" fill-rule="evenodd"></path></svg></div><div class="source-divider" style="--divider-color: var(--color-border); --divider-size: 1px;"></div><span class="source-caption">1-bit 無法表示整數 2，因此發生編譯錯誤。</span></div>
+<p>修正方式：</p>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">logic </span>[<span class="hljs-number">1</span>:<span class="hljs-number">0</span>] {</span>
+<span> <span class="hljs-variable">A</span>, <span class="hljs-variable">B</span>, <span class="hljs-variable">C</span></span>
+<span>} <span class="hljs-variable">list5</span>;</span></span></code></pre></div>
+<h3 style=";font-weight:600"><strong>範例二：Enum 可以使用 Z 嗎？</strong></h3>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">logic </span>{</span>
+<span> <span class="hljs-literal">ON  </span><span class="hljs-operator">= </span><span class="hljs-number">1'b1</span>,</span>
+<span> <span class="hljs-literal">OFF </span><span class="hljs-operator">= </span><span class="hljs-number">1'bz</span></span>
+<span>} <span class="hljs-variable">switch</span>;</span></span></code></pre></div>
+<p>這是合法的。</p>
+<p>因為 Base Type 是 <code>logic</code>，屬於 4-State，可以表示 0、1、X、Z。</p>
+<p>如果換成 <code>bit</code>：</p>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">bit </span>{</span>
+<span> <span class="hljs-literal">ON  </span><span class="hljs-operator">= </span><span class="hljs-number">1'b1</span>,</span>
+<span> <span class="hljs-literal">OFF </span><span class="hljs-operator">= </span><span class="hljs-number">1'bz</span></span>
+<span>} <span class="hljs-variable">switch</span>;</span></span></code></pre></div>
+<p>就是不合法的，因為 2-State 型態無法定義含有 X 或 Z 的列舉值。</p>
+<h3 style=";font-weight:600"><strong>範例三：無法自動分配數值</strong></h3>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">logic </span>[<span class="hljs-number">1</span>:<span class="hljs-number">0</span>] {</span>
+<span> <span class="hljs-literal">WAITE</span>,</span>
+<span> <span class="hljs-literal">ERR </span><span class="hljs-operator">= </span><span class="hljs-number">2'bxx</span>,</span>
+<span> <span class="hljs-literal">LOAD</span>,</span>
+<span> <span class="hljs-literal">READY</span></span>
+<span>} <span class="hljs-variable">state</span>;</span></span></code></pre></div>
+<p>這裡的問題不是不能使用 X，而是編譯器無法根據 X 計算下一個列舉值。</p>
+<div class="source-box" style="border: 1px solid var(--color-border); border-radius: var(--dil-radius-lg); --w-box-gutter-block-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-block-start: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-end: calc(var(--spacing, 0.25rem) * 3); --w-box-gutter-inline-start: calc(var(--spacing, 0.25rem) * 3); padding-block: calc(var(--spacing, 0.25rem) * 3); padding-inline: calc(var(--spacing, 0.25rem) * 3); gap: calc(var(--spacing, 0.25rem) * 2);;display:flex;flex-direction:column"><div class="source-row" style=";display:flex;flex-direction:row;align-items:center"><div class="source-box" style="width: 65px;;display:flex;flex-direction:column"><p><span><strong>WAITE</strong></span></p></div><div class="source-box" style="--smoothing-background-color: var(--color-surface-secondary); border: 1px solid var(--color-border); border-radius: var(--dil-radius-sm); background-color: var(--color-surface-secondary); flex-shrink: 0; height: 32px; width: 48px;;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color: var(--color-text-prose);">00</p></div><span class="source-caption">預設從 0 開始</span></div><div class="source-row" style=";display:flex;flex-direction:row;align-items:center"><div class="source-box" style="width: 65px;;display:flex;flex-direction:column"><p><span><strong>ERR</strong></span></p></div><div class="source-box" style="--smoothing-background-color: var(--color-surface-secondary); border: 1px solid var(--color-border); border-radius: var(--dil-radius-sm); background-color: var(--color-surface-secondary); flex-shrink: 0; height: 32px; width: 48px;;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color: var(--color-text-prose);">xx</p></div><span class="source-caption">明確指定</span></div><div class="source-row" style=";display:flex;flex-direction:row;align-items:center"><div class="source-box" style="width: 65px;;display:flex;flex-direction:column"><p><span><strong>LOAD</strong></span></p></div><div class="source-box" style="--smoothing-background-color: #dc262612; border: 1px solid var(--color-border); border-radius: var(--dil-radius-sm); background-color: rgba(220, 38, 38, 0.07); flex-shrink: 0; height: 32px; width: 48px;;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color: var(--color-text-danger);">?</p></div><span class="source-caption">xx + 1 無法決定</span></div><div class="source-row" style=";display:flex;flex-direction:row;align-items:center"><div class="source-box" style="width: 65px;;display:flex;flex-direction:column"><p><span><strong>READY</strong></span></p></div><div class="source-box" style="--smoothing-background-color: #dc262612; border: 1px solid var(--color-border); border-radius: var(--dil-radius-sm); background-color: rgba(220, 38, 38, 0.07); flex-shrink: 0; height: 32px; width: 48px;;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="color: var(--color-text-danger);">?</p></div><span class="source-caption">無法繼續分配</span></div></div>
+<p>修正方式是明確指定後續的數值：</p>
+<div class="code-block"><div class="code-toolbar"><span>systemverilog</span><div class="code-actions" hidden=""><button aria-pressed="false" data-wrap="" type="button">Wrap</button><button data-copy="" type="button">Copy code</button></div></div><pre aria-label="systemverilog code" tabindex="0"><code><span><span><span class="hljs-keyword">enum </span><span class="hljs-type">logic </span>[<span class="hljs-number">1</span>:<span class="hljs-number">0</span>] {</span>
+<span> <span class="hljs-literal">WAITE </span><span class="hljs-operator">= </span><span class="hljs-number">2'b00</span>,</span>
+<span> <span class="hljs-literal">ERR   </span><span class="hljs-operator">= </span><span class="hljs-number">2'bxx</span>,</span>
+<span> <span class="hljs-literal">LOAD  </span><span class="hljs-operator">= </span><span class="hljs-number">2'b01</span>,</span>
+<span> <span class="hljs-literal">READY </span><span class="hljs-operator">= </span><span class="hljs-number">2'b10</span></span>
+<span>} <span class="hljs-variable">state</span>;</span></span></code></pre></div>
+<p>這樣在語言規則上是合法的。</p>
+<p>不過實際設計 FSM 時，我不建議使用 X 或 Z 作為正常硬體狀態的編碼，這可能造成模擬與綜合行為上的問題。</p>
+<p class="quiz-link"><a href="quiz.html#quiz-50">Quiz · P45–P50 · Enumerated Data Types</a></p>
+</article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>修正方式是明確指定後續的數值。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p47.html" rel="prev">← P47 · Enum Base Type and Bit Width</a><a href="p49.html" rel="next">P49 · Enum Initialization and Built-in Methods →</a></nav>
+</main>
+</div>
+</body>
+</html>
