@@ -1,6 +1,7 @@
 # SystemVerilog Notes
 
 SystemVerilog 對話式互動筆記，使用 HTML、CSS、JavaScript，無須後端或 AI API。
+https://ssparkoao.github.io/SVN/
 
 從 `index.html` 開始閱讀。每個講義頁碼對應一個 `pNN.html`，測驗集中在 `quiz.html`。
 
