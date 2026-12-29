@@ -378,3 +378,44 @@ pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
   .source-lesson .source-card > .source-grid { grid-template-columns: 1fr !important; }
   .source-lesson .source-card > .source-grid > .source-grid-item { grid-column: auto; }
 }
+/* Original SVA source cards, using the existing reading interface. */
+.source-lesson {
+ --color-surface-tertiary: #f1f3ef;
+ --color-surface: var(--surface);
+ --dil-radius-md: .5rem;
+ --dil-radius-3xl: 1rem;
+}
+.source-lesson [data-sva-demo] { gap: .8rem !important; margin: 1.25rem 0; }
+.source-lesson [data-sva-demo] button {
+ padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .5rem;
+ background: #f1f3ef; color: var(--ink); cursor: pointer; font: inherit;
+}
+.source-lesson [data-sva-demo] .sva-bit { font-family: Consolas, monospace; font-size: 1.2rem; font-weight: 600; }
+.source-lesson [data-sva-demo] .sva-bit[data-value="1"] { background: #e1f1e7; color: #186542; }
+.source-lesson [data-sva-demo] .sva-bit[data-value="X"],
+.source-lesson [data-sva-demo] .sva-bit[data-value="Z"] { background: #fff0d7; color: #80520d; }
+.source-lesson [data-sva-demo] .sva-bit[data-endpoint="true"] { outline: 2px solid #b77b49; outline-offset: 2px; }
+.source-lesson .sva-slider { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; }
+.source-lesson .sva-slider input { width: 100%; accent-color: var(--accent); }
+.source-lesson [data-sva-expression], .source-lesson [data-sva-log] { font-family: Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source-lesson [data-sva-demo] h2, .source-lesson [data-sva-demo] h3, .source-lesson [data-sva-demo] h4 { margin: .15rem 0; }
+.source-lesson [data-sva-demo] .demo-options { flex-wrap: wrap; margin: .25rem 0; }
+.source-lesson [data-sva-demo="fifo"] > .source-row { flex-wrap: wrap; }
+.source-lesson [data-sva-demo="fifo"] .source-row button { min-width: 2rem; }
+@media (max-width:540px) {
+ .source-lesson [data-sva-demo] > .source-grid { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+ .source-lesson [data-sva-demo="repetition"] > .source-grid { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+}
+.source-lesson [data-sva-demo] .sva-bit {
+ height: auto !important; min-height: 2.6rem; padding: .35rem .5rem;
+ display: flex; align-items: center; justify-content: center; line-height: 1.3;
+ background: #f1f3ef !important; color: var(--ink) !important;
+}
+.source-lesson [data-sva-demo] .sva-bit[data-value="1"] { background: #e1f1e7 !important; color: #186542 !important; }
+.source-lesson [data-sva-demo] .sva-bit[data-value="X"],
+.source-lesson [data-sva-demo] .sva-bit[data-value="Z"] { background: #fff0d7 !important; color: #80520d !important; }
+.source-lesson [data-sva-demo="fifo"] > .source-row:has(> [data-sva-bit]) {
+ display: grid !important; grid-template-columns: 3.3rem repeat(6,minmax(0,1fr)); gap: .25rem;
+}
+.source-lesson [data-sva-demo="fifo"] > .source-row:has(> [data-sva-bit]) > .source-box { width: auto !important; }
+.source-lesson [data-sva-demo="fifo"] .source-row .sva-bit { min-width: 0; padding-inline: .15rem; }

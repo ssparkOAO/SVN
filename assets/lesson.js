@@ -1,3 +1,110 @@
+  // Offline controls for the original P94–P122 SVA teaching cards.
+  for (const demo of document.querySelectorAll('[data-sva-demo]')) {
+    const one = key => demo.querySelector(`[data-sva-${key}]`);
+    const all = key => [...demo.querySelectorAll(`[data-sva-${key}]`)];
+    const bits = all('bit');
+    const initial = bits.map(b => b.textContent.trim());
+    const kind = demo.dataset.svaDemo;
+    const put = (key, value) => { one(key).textContent = String(value); };
+    const truth = v => v ? 'True (1)' : 'False (0)';
+    const values = bank => bits.filter(b => !bank || b.dataset.svaBank === bank).map(b => b.textContent.trim());
+    const svgElement = (tag, attributes, text) => {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key,value] of Object.entries(attributes)) element.setAttribute(key,String(value));
+      if (text !== undefined) element.textContent = text;
+      return element;
+    };
+    function update() {
+      bits.forEach(b => {
+        b.dataset.value = b.textContent.trim();
+        b.setAttribute('aria-pressed', String(b.textContent.trim() === '1'));
+      });
+      if (kind === 'implication') {
+        const non = demo.querySelector('input[type=radio]:checked').value === 'non';
+        const delay = Number(one('range').value), total = delay + Number(non);
+        put('delay', '##' + delay);
+        put('expression', `a ${non ? '|=>' : '|->'} ##${delay} b`);
+        put('note', `總延遲 = Implication 延遲（${Number(non)}）＋ Cycle Delay（${delay}）= ${total} 個週期。`);
+        const diagram = one('implication-diagram');
+        [...diagram.querySelectorAll('rect[y="82"]')].forEach((r,i) => {
+          r.setAttribute('fill',i === total ? '#16a34a' : 'currentColor');
+          r.setAttribute('fill-opacity',i === total ? '1' : '0.05');
+        });
+        [...diagram.querySelectorAll('text[y="103"]')].slice(0,6).forEach((t,i) => {
+          t.textContent = i === total ? '1' : '–';t.setAttribute('fill',i === total ? 'white' : 'currentColor');
+        });
+        diagram.querySelector('text[y="140"]').textContent = `b 必須在 Cycle ${total} 成立`;
+      } else if (kind === 'repetition') {
+        const mode = demo.querySelector('input[type=radio]:checked').value;
+        const v = values(), ones = v.map((x,i) => x === '1' ? i : -1).filter(i => i >= 0);
+        let ends = [];
+        if (mode === 'con' && v.slice(0,3).every(x => x === '1')) ends = [2];
+        if (mode === 'goto' && ones.length >= 3) ends = [ones[2]];
+        if (mode === 'non' && ones.length >= 3) ends = Array.from({length:(ones[3] ?? 8)-ones[2]},(_,i) => ones[2]+i);
+        put('count', `${ones.length} 次`);put('match',ends.length ? '匹配成功' : '目前沒有完整匹配');
+        put('ends', ends.length ? ends.map(i => `C${i}`).join('、') : '—');
+        put('note', mode === 'con' ? '必須從 C0 開始連續三個週期為 1。' : mode === 'goto' ? '終點固定在第三次 b 成立的位置。' : '第三次 b 成立後，只要沒有第四次 b 成立，就可以繼續延伸匹配終點。');
+        bits.forEach((b,i) => b.dataset.endpoint = String(ends.includes(i)));
+      } else if (kind === 'functions') {
+        const v = values(), count = v.filter(x => x === '1').length;
+        put('onehot',truth(count === 1));put('onehot0',truth(count <= 1));
+        put('unknown',truth(v.some(x => x === 'X' || x === 'Z')));put('count',count);
+      } else if (kind === 'sampled') {
+        const previous = values('previous'), current = values('current');
+        const a = previous[3], b = current[3], same = previous.join('') === current.join('');
+        put('rose',truth(b === '1' && a !== '1'));put('fell',truth(b === '0' && a !== '0'));
+        put('stable',truth(same));put('changed',truth(!same));
+      } else if (kind === 'past') {
+        const ticks = Number(one('range').value), index = 5-ticks, v = [12,25,30,42,56,80];
+        put('expression',`$past(data, ${ticks})`);put('past-result',v[index]);
+        const diagram = one('past-diagram');
+        [...diagram.querySelectorAll('rect')].forEach((r,i) => {
+          r.setAttribute('fill',i === index ? '#16a34a' : i === 5 ? '#24549a' : 'currentColor');
+          r.setAttribute('fill-opacity',i === index || i === 5 ? '1' : '0.07');
+        });
+        [...diagram.querySelectorAll('text[y="63"]')].forEach((t,i) => t.setAttribute('fill',i === index || i === 5 ? 'white' : 'currentColor'));
+        const x = 37+53*index;
+        diagram.querySelector('path').setAttribute('d',`M302 82 V103 H${x} V82 m-5 6 5 -6 5 6`);
+        diagram.querySelector('text[y="119"]').textContent = `往回 ${ticks} 個週期`;
+      } else if (kind === 'binding') {
+        const instance = demo.querySelector('input[type=radio]:checked').value === 'instance', image = one('binding-image');
+        image.src = instance ? image.dataset.svaInstanceSrc : image.dataset.svaModuleSrc;
+        put('expression',instance ? 'bind TOP.CPU2 cpu_props cpu_rules1(a,b,c);' : 'bind cpu cpu_props cpu_rules1(a,b,c);');
+        put('count',instance ? 1 : 2);
+      } else if (kind === 'fifo') {
+        const reset = values('reset'), full = values('full'), empty = values('empty');
+        const failures = reset.map((v,i) => v === '1' && full[i] === '1' && empty[i] === '1');
+        put('failures',failures.filter(Boolean).length);
+        put('log',failures.some(Boolean) ? failures.flatMap((v,i) => v ? [`C${i}: Assertion Fail — full && empty`] : []).join('\n') : 'No assertion failures');
+        const diagram = one('fifo-diagram'), paths = [...diagram.querySelectorAll('path')];
+        [reset,full,empty].forEach((v,j) => {
+          const y = value => 99+45*j-(value === '1' ? 24 : 0);
+          paths[j+1].setAttribute('d',`M60 ${y(v[0])} `+v.map((x,i) => `H${60+47*i} V${y(x)} H${106+47*i}`).join(' '));
+        });
+        // Keep the original waveform; replace only its per-cycle result marks.
+        for (const p of paths.slice(4)) p.remove();
+        for (const t of [...diagram.querySelectorAll('text[y="218"]')]) if (t.getAttribute('x') !== '3') t.remove();
+        diagram.querySelector('[data-sva-markers]')?.remove();
+        const markers = svgElement('g',{'data-sva-markers':''});
+        reset.forEach((v,i) => {
+          const x = 83+47*i;
+          markers.append(v === '0' ? svgElement('text',{x,y:218,'text-anchor':'middle',fill:'#64748b','font-size':15},'–') : svgElement('path',{d:`M${x} 196 v22 m-5 -7 5 7 5 -7`,stroke:failures[i] ? '#dc2626' : '#16a34a','stroke-width':2.2,fill:'none'}));
+        });
+        diagram.append(markers);
+      } else if (kind === 'mutex') {
+        const v = values(), count = v.filter(x => x === '1').length;
+        put('vector',v.join(''));put('onehot0',count <= 1 ? 'Pass' : 'Fail');put('onehot',count === 1 ? 'Pass' : 'Fail');
+      }
+    }
+    bits.forEach(b => b.addEventListener('click',() => {
+      const states = kind === 'functions' ? ['0','1','X','Z'] : ['0','1'];
+      b.textContent = states[(states.indexOf(b.textContent.trim())+1)%states.length];update();
+    }));
+    one('reset')?.addEventListener('click',() => {bits.forEach((b,i) => b.textContent = initial[i]);update();});
+    demo.addEventListener('change',update);demo.addEventListener('input',update);
+    window.addEventListener('pageshow',update);update();
+  }
+
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);

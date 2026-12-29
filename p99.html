@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>P99 · SystemVerilog Assertion Constructs · SystemVerilog Assertions</title>
+<link href="assets/lesson.css" rel="stylesheet"/>
+<script defer="" src="assets/lesson.js"></script>
+<script defer="" src="assets/sidebar.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<nav aria-label="Lesson index">
+<p class="nav-title" id="chapter-index">Design Hierarchy</p>
+<p class="nav-scope">SystemVerilog · P25–P31</p>
+<a href="index.html">Overview</a>
+<ul class="page-index">
+<li><a href="p25.html"><span class="nav-page">P25</span>Nested Module Declarations</a></li>
+<li><a href="p26.html"><span class="nav-page">P26</span>Enhanced Port Declarations</a></li>
+<li><a href="p27.html"><span class="nav-page">P27</span>Named Ending Statements</a></li>
+<li><a href="p28.html"><span class="nav-page">P28</span>Simplified Netlists of Module Instances</a></li>
+<li><a href="p29.html"><span class="nav-page">P29</span>ALU Example</a></li>
+<li><a href="p30.html"><span class="nav-page">P30</span>What is Package?</a></li>
+<li><a href="p31.html"><span class="nav-page">P31</span>Using a Package</a></li>
+</ul>
+<p class="nav-title nav-chapter">Literal Value and Data Types</p>
+<p class="nav-scope">P33–P56</p>
+<ul class="page-index">
+<li><a href="p33.html"><span class="nav-page">P33</span>Vector Fill and Unsized Literals</a></li>
+<li><a href="p34.html"><span class="nav-page">P34</span>Time and Array Literals</a></li>
+<li><a href="p35.html"><span class="nav-page">P35</span>Data Types</a></li>
+<li><a href="p36.html"><span class="nav-page">P36</span>Basic Built-in Data Types</a></li>
+<li><a href="p37.html"><span class="nav-page">P37</span>4-State Logic Data Type</a></li>
+<li><a href="p38.html"><span class="nav-page">P38</span>2-State Data Types</a></li>
+<li><a href="p39.html"><span class="nav-page">P39</span>Static Casting</a></li>
+<li><a href="p40.html"><span class="nav-page">P40</span>Dynamic Casting</a></li>
+<li><a href="p41.html"><span class="nav-page">P41</span>Arrays</a></li>
+<li><a href="p42.html"><span class="nav-page">P42</span>Packed vs. Unpacked Arrays</a></li>
+<li><a href="p43.html"><span class="nav-page">P43</span>Data Types</a></li>
+<li><a href="p44.html"><span class="nav-page">P44</span>User-Defined Types</a></li>
+<li><a href="p45.html"><span class="nav-page">P45</span>Enumerated Data Types</a></li>
+<li><a href="p46.html"><span class="nav-page">P46</span>Enum Value Assignment</a></li>
+<li><a href="p47.html"><span class="nav-page">P47</span>Enum Base Type and Bit Width</a></li><li><a href="p48.html"><span class="nav-page">P48</span>Legal and Illegal Enum Declarations</a></li><li><a href="p49.html"><span class="nav-page">P49</span>Enum Initialization and Built-in Methods</a></li><li><a href="p50.html"><span class="nav-page">P50</span>Data Types</a></li><li><a href="p51.html"><span class="nav-page">P51</span>Structures (1/2)</a></li><li><a href="p52.html"><span class="nav-page">P52</span>Structures (2/2)</a></li><li><a href="p53.html"><span class="nav-page">P53</span>Packed Structures</a></li><li><a href="p54.html"><span class="nav-page">P54</span>Unions</a></li><li><a href="p55.html"><span class="nav-page">P55</span>Packed Unions</a></li><li><a href="p56.html"><span class="nav-page">P56</span>Agenda</a></li></ul>
+<div data-procedural-index=""><p class="nav-title nav-chapter">Procedural Statements and Blocks</p><p class="nav-scope">P57–P81</p><ul class="page-index"><li><a href="p57.html"><span class="nav-page">P57</span>Operator and Expression</a></li><li><a href="p58.html"><span class="nav-page">P58</span>Blocking and Nonblocking Assignment</a></li><li><a href="p59.html"><span class="nav-page">P59</span>The New Operators (1/2)</a></li><li><a href="p60.html"><span class="nav-page">P60</span>The New Operators (2/2)</a></li><li><a href="p61.html"><span class="nav-page">P61</span>Wildcard Equality and Inequality</a></li><li><a href="p62.html"><span class="nav-page">P62</span>SystemVerilog Procedural Statements</a></li><li><a href="p63.html"><span class="nav-page">P63</span>Enhanced for Loop</a></li><li><a href="p64.html"><span class="nav-page">P64</span>do...while Loop</a></li><li><a href="p65.html"><span class="nav-page">P65</span>foreach Loop</a></li><li><a href="p66.html"><span class="nav-page">P66</span>New Jump Statements</a></li><li><a href="p67.html"><span class="nav-page">P67</span>Unique / Priority (1/5)</a></li><li><a href="p68.html"><span class="nav-page">P68</span>Unique / Priority (2/5)</a></li><li><a href="p69.html"><span class="nav-page">P69</span>Unique / Priority (3/5)</a></li><li><a href="p70.html"><span class="nav-page">P70</span>Unique / Priority (4/5)</a></li><li><a href="p71.html"><span class="nav-page">P71</span>Unique / Priority (5/5)</a></li><li><a href="p72.html"><span class="nav-page">P72</span>Procedural Blocks</a></li><li><a href="p73.html"><span class="nav-page">P73</span>Procedural Blocks</a></li><li><a href="p74.html"><span class="nav-page">P74</span>always_comb (1/2)</a></li><li><a href="p75.html"><span class="nav-page">P75</span>always_comb (2/2)</a></li><li><a href="p76.html"><span class="nav-page">P76</span>always_comb vs. always @*</a></li><li><a href="p77.html"><span class="nav-page">P77</span>always_ff</a></li><li><a href="p78.html"><span class="nav-page">P78</span>always_latch</a></li><li><a href="p79.html"><span class="nav-page">P79</span>Enhancements to Tasks and Functions (1/3)</a></li><li><a href="p80.html"><span class="nav-page">P80</span>Enhancements to Tasks and Functions (2/3)</a></li><li><a href="p81.html"><span class="nav-page">P81</span>Enhancements to Tasks and Functions (3/3)</a></li></ul></div><div data-sva-index=""><p class="nav-title nav-chapter">SystemVerilog Assertions</p><p class="nav-scope">P94–P122</p><ul class="page-index"><li><a href="p94.html"><span class="nav-page">P94</span>SystemVerilog Assertions</a></li><li><a href="p95.html"><span class="nav-page">P95</span>Digital IC Design Flow</a></li><li><a href="p96.html"><span class="nav-page">P96</span>What is an Assertion?</a></li><li><a href="p97.html"><span class="nav-page">P97</span>SystemVerilog Assertion</a></li><li><a href="p98.html"><span class="nav-page">P98</span>Assertion-Based Design Flow</a></li><li><a aria-current="page" href="p99.html"><span class="nav-page">P99</span>SystemVerilog Assertion Constructs</a></li><li><a href="p100.html"><span class="nav-page">P100</span>Types of SystemVerilog Assertion</a></li><li><a href="p101.html"><span class="nav-page">P101</span>Immediate Assertions</a></li><li><a href="p102.html"><span class="nav-page">P102</span>Concurrent Assertions</a></li><li><a href="p103.html"><span class="nav-page">P103</span>Hierarchy of Assertion Constructs</a></li><li><a href="p104.html"><span class="nav-page">P104</span>Sequence Operations and Expressions (1/4)</a></li><li><a href="p105.html"><span class="nav-page">P105</span>Sequence Operations and Expressions (2/4)</a></li><li><a href="p106.html"><span class="nav-page">P106</span>Sequence Operations and Expressions (3/4)</a></li><li><a href="p107.html"><span class="nav-page">P107</span>Sequence Operations and Expressions (4/4)</a></li><li><a href="p108.html"><span class="nav-page">P108</span>Basic System Functions (1/2)</a></li><li><a href="p109.html"><span class="nav-page">P109</span>Basic System Functions (2/2)</a></li><li><a href="p110.html"><span class="nav-page">P110</span>Sampled Value Functions</a></li><li><a href="p111.html"><span class="nav-page">P111</span>Hierarchy of Assertion Constructs</a></li><li><a href="p112.html"><span class="nav-page">P112</span>Sequence Expressions &amp; Property Declarations (1/2)</a></li><li><a href="p113.html"><span class="nav-page">P113</span>Sequence Expressions &amp; Property Declarations (2/2)</a></li><li><a href="p114.html"><span class="nav-page">P114</span>Disable iff</a></li><li><a href="p115.html"><span class="nav-page">P115</span>Hierarchy of Assertion Constructs</a></li><li><a href="p116.html"><span class="nav-page">P116</span>Binding SVA to Designs (1/2)</a></li><li><a href="p117.html"><span class="nav-page">P117</span>Binding SVA to Designs (2/2)</a></li><li><a href="p118.html"><span class="nav-page">P118</span>What is the SVA Checker Library?</a></li><li><a href="p119.html"><span class="nav-page">P119</span>Example – FIFO Empty/Full</a></li><li><a href="p120.html"><span class="nav-page">P120</span>Example – Multiple Signals</a></li><li><a href="p121.html"><span class="nav-page">P121</span>SVA Compile and Simulation (1/2)</a></li><li><a href="p122.html"><span class="nav-page">P122</span>SVA Compile and Simulation (2/2)</a></li></ul></div><div class="nav-quiz">
+<a href="quiz.html">Quiz</a>
+<ul>
+<li><a href="quiz.html#quiz">P26 · Enhanced Port Declarations</a></li>
+<li><a href="quiz.html#quiz-29">P28–29 · Port Connections</a></li>
+<li><a href="quiz.html#quiz-31">P30–31 · Packages</a></li>
+<li><a href="quiz.html#quiz-34">P33–34 · Enhanced Literals</a></li>
+<li><a href="quiz.html#quiz-38">P35–38 · Data Types</a></li>
+<li><a href="quiz.html#quiz-42">P39–42 · Casting and Arrays</a></li>
+<li><a href="quiz.html#quiz-44">P44 · User-Defined Types</a></li>
+<li><a href="quiz.html#quiz-50">P45–P50 · Enumerated Data Types</a></li>
+<li><a href="quiz.html#quiz-56">P51–P56 · Structures and Unions</a></li><li><a href="quiz.html#quiz-81">P79–P81 · Task and Function</a></li><li><a href="quiz.html#quiz-98">P94–P98 · SystemVerilog Assertions</a></li><li><a href="quiz.html#quiz-103">P99–P103 · Assertion Constructs</a></li><li><a href="quiz.html#quiz-107">P104–P107 · Sequence Operations and Expressions</a></li><li><a href="quiz.html#quiz-114">P108–P114 · System Functions, Sequence and Property</a></li><li><a href="quiz.html#quiz-122">P115–P122 · SVA Engineering Applications</a></li></ul>
+</div>
+</nav>
+</aside>
+<main id="content" tabindex="-1">
+<header>
+<p class="page-context">SystemVerilog Assertions · P99–P103 · P99</p>
+<h1>SystemVerilog Assertion Constructs</h1>
+</header>
+<section aria-label="Learning Outline" class="study-note">
+<h2>Learning Outline</h2>
+<p>SystemVerilog Assertion Constructs</p>
+</section>
+<article aria-label="Assistant" class="assistant source-lesson"><span class="message-label">Assistant</span><p>這五頁（P.99～103）正式開始介紹 <span><strong>SystemVerilog Assertion 的語法結構（Assertion Constructs）</strong></span>。</p><p>前面 P.94～98 是讓你知道為什麼需要 SVA，而這五頁開始回答三個問題：</p><ul style="--d-list-row-gap: calc(var(--spacing, 0.25rem) * 0); gap: calc(var(--spacing, 0.25rem) * 0);"><li><div><div><p>Assertion 有哪兩種類型？</p></div></div></li><li><div><div><p>Immediate Assertion 和 Concurrent Assertion 有什麼差異？</p></div></div></li><li><div><div><p>Boolean Expression、Sequence、Property、Assertion 之間是什麼關係？</p></div></div></li></ul><p>其中 P.103 的階層架構非常重要，後面學習的 SVA 語法基本上都可以歸類到這個架構中。</p><h2 style=";font-weight:600"><strong>P.99｜SystemVerilog Assertion Constructs</strong></h2><p>這頁是章節目錄，接下來從介紹 Assertion 的用途，轉向實際的語法與使用方式。</p></article>
+<section aria-label="Summary" class="study-note">
+<h2>Summary</h2>
+<p>這頁是章節目錄，接下來從介紹 Assertion 的用途，轉向實際的語法與使用方式。</p>
+</section>
+<nav aria-label="Page navigation" class="pager"><a href="p98.html" rel="prev">← P98 · Assertion-Based Design Flow</a><a href="p100.html" rel="next">P100 · Types of SystemVerilog Assertion →</a></nav>
+</main>
+</div>
+</body>
+</html>
